@@ -1,4 +1,4 @@
-# Amidala Firmware Wiki
+# Amidala Wiki
 
 Welcome! Use the links below to find what you need.
 
