@@ -59,7 +59,7 @@ A fully annotated reference config is available at [`example_config.txt`](../exa
 
 You'll need [PlatformIO](https://platformio.org/) installed (CLI or the VS Code extension).
 
-1. Clone or download the [Amidala Firmware repository](https://github.com/thePunderWoman/AmidalaFirmware).
+1. Clone or download the [Amidala Firmware repository](https://github.com/thePunderWoman/Amidala).
 2. Connect the Amidala PCB to your computer via USB.
 3. Run:
 
