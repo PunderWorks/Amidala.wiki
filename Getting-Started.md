@@ -49,7 +49,7 @@ Set via `DRIVE_SYSTEM` in `drive_config.h` (compile-time choice).
 
 Configuration lives in a file called `config.txt` on the micro SD card. Create the file and add the settings you need. Start minimal — most defaults are sensible.
 
-**Migrating from a Stealth controller config?** The key names are similar but not identical. Use the web UI to re-enter your settings after your first boot — it's easier than hand-editing the file.
+**Migrating from a Stealth RC or OG Amidala config?** Use the **[Config Converter wizard](https://thepunderwoman.github.io/Amidala/config-converter/)** — it handles renamed keys, splits joystick calibration values, and walks you through naming any serial strings. Download the converted file and drop it on your SD card.
 
 A fully annotated reference config is available at [`example_config.txt`](../example_config.txt) in the repo.
 
