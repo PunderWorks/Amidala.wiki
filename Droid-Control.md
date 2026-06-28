@@ -28,6 +28,16 @@ If you're using the HCR vocalizer, you can trigger emotes (Happy, Sad, Chatty, e
 
 Send any of your saved serial string templates directly. Useful for testing that commands are formatted correctly before assigning them to buttons.
 
+Commands are organized across three tabs:
+
+| Tab | What's shown |
+|-----|-------------|
+| **Favorites** | Commands you've starred on the Serial Commands page — quick access to your most-used strings. |
+| **Sequences** | All non-hidden commands, grouped by category. Commands marked hidden on the Serial Commands page are excluded. |
+| **Gadgets** | Commands whose category matches a defined gadget name, grouped by gadget. |
+
+See [Serial Commands](Serial-Commands) for how to mark favorites, hide commands, and assign categories.
+
 ### Digital Outputs
 
 Toggle any of the four digital output pins on or off.
