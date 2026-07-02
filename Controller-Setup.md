@@ -24,13 +24,20 @@ The drive and dome XBee Pocket Controllers each have four face buttons and a joy
 
 ## Button Layers
 
-Each button supports three independent action layers:
+Each button supports four independent action layers:
 
 | Layer | Trigger |
 |-------|---------|
 | **Short press** | Button released after a brief tap |
+| **Double press** | Button tapped twice within the double-press timeout window |
 | **Long press** | Button held for 3 seconds; the short-press action is suppressed |
 | **Alt press** | Button released while the alt modifier button is held |
+
+> **Note:** The alt modifier button does not support a double-press action.
+
+When a double-press action is assigned to a button, the short-press action is delayed by the **Double Press Timeout** (default 300 ms) to allow detection of the second tap. If no second tap arrives within the window, the short-press action fires. If no double-press action is configured, the short-press fires immediately with no delay.
+
+Set the timeout in the web UI (**Controllers → Controller Settings → Double Press Timeout**), or via config key `dbtimeout=<ms>`. Set to `0` to disable double-press detection entirely.
 
 ---
 
