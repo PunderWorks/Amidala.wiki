@@ -1,6 +1,6 @@
 # Dome Drive — RoboClaw Encoder
 
-The RoboClaw encoder drive gives you full closed-loop dome control. The dome always knows where it is, can go to a specific angle on command, and will wander randomly between configurable limits.
+The RoboClaw encoder drive gives you full closed-loop dome control. The dome always knows where it is, can go to a specific angle on command, and will wander randomly between configurable limits. It is highly recommended that you use a dome gear with this setup, as a friction drive can slip and will cause offsets to the homing.
 
 ---
 
@@ -11,6 +11,20 @@ The RoboClaw encoder drive gives you full closed-loop dome control. The dome alw
 - Hall-effect sensor (mounted to the body, triggered by a magnet on the dome)
 
 The hall sensor establishes position zero (home). All position tracking is encoder-derived after that.
+
+### Recommended Pololu Motor
+
+The recommended motor for this is the [19:1 Metal Gearmotor 37Dx68L mm 24V with 64 CPR Encoder](https://www.pololu.com/product/4691). There is also a [12 volt version](https://www.pololu.com/product/4751).
+
+### RoboClaw
+
+There are multiple RoboClaw motor controller variants, and all of them should work similarly. The [2x7 amp controller](https://www.pololu.com/product/3682) is the least expensive, has enough amperage overhead and works great. You just end up using only one of the two motor channels. You can also go with the [Solo 30A](https://www.pololu.com/product/3290), but it's way overkill for this purpose.
+
+### Hall Sensor
+
+The hall sensor is tiny and inexpensive. The recommended option is the [Adafruit US5881LUA](https://www.adafruit.com/product/158). Note: this will require soldering wires to the 3 pins so they can be connected to Digital 2 on the Amidala board. These are 5V sensors, and while they are rated for 3.7v, they do work fine at 3.3v.
+
+All you need to do is put a strong enough magnet to trigger the sensor somewhere on your dome bearing, and then place the hall sensor where you are comfortable. You can configure the offset position from the front of the dome in the settings. 
 
 ---
 
