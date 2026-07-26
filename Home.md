@@ -54,6 +54,8 @@ Page-by-page guide to every screen in the browser interface.
 - [Dome Drive Configuration](Dome-Drive-Configuration)
 - [Controller Setup & Button Mapping](Controller-Setup)
 - [Servos](Servos)
+- [Pins](Pins)
+- [Serial Ports](Serial-Ports)
 - [Connectivity](Connectivity)
 - [Serial Commands](Serial-Commands)
 - [Gadgets](Gadgets)

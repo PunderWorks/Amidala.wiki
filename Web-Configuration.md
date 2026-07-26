@@ -23,6 +23,8 @@ If mDNS doesn't resolve, use **http://192.168.4.1** instead.
 | [Dome Drive Configuration](Dome-Drive-Configuration) | Dome motor settings, homing, calibration |
 | [Controller Setup](Controller-Setup) | Button mapping for all three layers (short/long/alt press) |
 | [Servos](Servos) | Servo channel positions and trim |
+| [Pins](Pins) | Reassign the role of any of the board's 11 header pins (digital out, analog in, servo, PPM, hall sensor) |
+| [Serial Ports](Serial-Ports) | Reassign which physical UART the dome drive and drive system's serial link each use |
 | [Connectivity](Connectivity) | XBee addresses, Wi-Fi password, Bluetooth pairing |
 | [Serial Commands](Serial-Commands) | Define and manage serial string templates |
 | [Gadgets](Gadgets) | Configure downstream devices that receive serial commands |

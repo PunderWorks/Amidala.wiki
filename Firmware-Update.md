@@ -9,6 +9,7 @@ The Firmware Update page lets you flash new firmware to your droid over Wi-Fi â€
 - Make sure you are connected to the droid's Wi-Fi network
 - Do not power off the droid during a firmware update
 - Only flash `.bin` files built for the Amidala PCB. Flashing the wrong binary can prevent the board from booting (though it can always be recovered via USB)
+- The droid automatically e-stops the moment you start a flash, and stays e-stopped for the whole upload â€” see [E-Stop During Firmware Updates](Safety#e-stop-during-firmware-updates) below
 
 ---
 
