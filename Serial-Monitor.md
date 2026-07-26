@@ -13,9 +13,9 @@ The toolbar has a filter button for each source. All are on by default except **
 | **TX** | Outgoing serial — every string Amidala sends out, as it's transmitted. |
 | **RX** | Incoming serial on the physical ports (S0/S1/S2) — off by default since it can be noisy; turn it on when you need to see what's coming back. |
 | **LOG** | Amidala's own console output — the boot banner, config dumps (the `c`/`d` console commands), command replies, and similar. This is how you monitor boot and see the current configuration without a USB cable. |
-| **S0** | UART0 — the primary WCB/body-controller serial link. Also a Send destination. |
-| **S1** | UART1 — auxiliary. Only shown if this port isn't already dedicated to something else on your build (e.g. it's hidden entirely on RoboClaw dome builds, where UART1 is the dome's own binary link and isn't monitorable). |
-| **S2** | UART2 — auxiliary serial. Only shown if enabled in General settings. Also a Send destination. |
+| **S0** | Serial 0 (UART0) — the primary WCB/body-controller serial link. Also a Send destination. |
+| **S1** | Serial 1 (UART1, GPIO17/18). Only shown if nothing is currently using it for a binary packet-serial protocol (RoboClaw, Sabertooth, RoboteQ serial) — see [Serial Ports](Serial-Ports). Reading or sending arbitrary text on a port carrying one of those protocols could corrupt a motor command, so it's hidden whenever a dome or drive system is assigned to it. |
+| **S2** | Serial 2 (UART2, GPIO21/38). Same protocol-safety rule as S1, and only shown at all once Aux Serial 2 is enabled in General settings. Also a Send destination. |
 | **WCB** | Mesh traffic (tagged `MESH:` on the wire). Only shown if WCB Client is enabled — see [Connectivity](Connectivity#wcb-client-mesh-network). Also a Send destination. |
 
 Toggling a source button only changes what's *displayed* — it doesn't stop the underlying traffic or affect the firmware.
