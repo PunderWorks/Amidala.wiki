@@ -11,8 +11,8 @@ Breakaway headers, 2.54mm pitch. These are normally sold as long breakaway strip
 | Qty | Pins | Used for |
 |-----|------|----------|
 | 12 | 3-pin | Servo outputs, digital I/O, etc. |
-| 4 | 4-pin | — |
-| 1 | 6-pin | — |
+| 4 | 4-pin | Serial headers, Aux I2C |
+| 1 | 6-pin | SPI Header |
 
 ---
 
