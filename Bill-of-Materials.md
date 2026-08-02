@@ -40,6 +40,14 @@ Example: [2-Pin 5mm Terminal Block Connector, 300V 10A (50-pack)](https://www.am
 
 ---
 
+## Jumper Cap
+
+**1 × 2.54mm jumper cap/shunt** — sets the 3.3V/5V select header.
+
+Example: [2.54mm Jumper Caps (100-pack)](https://www.amazon.com/dp/B0BRK36G33)
+
+---
+
 ## Pluggable Modules
 
 These aren't soldered — they plug into the sockets above.
