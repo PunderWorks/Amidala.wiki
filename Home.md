@@ -43,6 +43,14 @@ Supported modules, programming the board XBee, and programming Pocket/Stealth co
 
 ---
 
+## Bill of Materials
+
+**[Bill of Materials →](Bill-of-Materials)**
+
+Headers, sockets, and pluggable modules (ESP32-S3 devkit, XBee3 radios, antennas) needed to populate a fabricated AmidalaShield PCB.
+
+---
+
 ## Web Configuration
 
 **[Web Configuration →](Web-Configuration)**
