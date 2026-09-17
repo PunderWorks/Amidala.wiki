@@ -78,7 +78,7 @@ The first flash must be done via USB. After that, firmware updates can be done w
 After booting for the first time, Amidala creates a Wi-Fi access point:
 
 - **SSID:** `Amidala` (configurable)
-- **Password:** none by default (configurable)
+- **Password:** `Astromech` (configurable — set `wifipassword=` in `config.txt` ahead of time, or change it later on the Connectivity page)
 
 Connect your phone or laptop to that network and open **http://amidala.local** in a browser. If mDNS doesn't resolve, try **http://192.168.4.1**.
 

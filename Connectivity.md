@@ -22,7 +22,7 @@ Tap **Pair** next to a discovered controller to assign it. The assignment is sav
 | Setting | Description |
 |---------|-------------|
 | **SSID** | The name of the Wi-Fi network Amidala broadcasts. Default: `Amidala`. |
-| **Password** | Wi-Fi password. Leave blank for an open network. |
+| **Password** | Wi-Fi password. Default: `Astromech`. Leave blank for an open network. |
 | **Hostname** | mDNS hostname. Default: `amidala` (resolves as `http://amidala.local`). |
 | **Channel** | Optional. The Wi-Fi AP's radio channel (1–13). If you're using [WCB Client](#wcb-client-mesh-network), this **must** match the mesh's channel — WCB mesh channels only go up to 11, so don't pick 12 or 13 if WCB Client is enabled. See the WCB section below for why this matters. |
 
