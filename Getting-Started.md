@@ -57,6 +57,19 @@ A fully annotated reference config is available at [`example_config.txt`](../exa
 
 ## 3. Flash the Firmware
 
+The first flash must be done via USB — it's what programs the partition table. After that, firmware updates can be done wirelessly via the [Firmware Update](Firmware-Update) page. There are two ways to do this first flash:
+
+### Option A: Firmware Installer wizard (recommended for most users)
+
+The **[Amidala Firmware Installer](https://thepunderwoman.github.io/Amidala/firmware-installer/)** builds and flashes the latest release straight from your browser over USB — no toolchain to install. Requires a Chromium-based browser (Chrome, Edge, Opera) since it uses Web Serial.
+
+1. Connect the Amidala PCB to your computer via USB.
+2. Open the [Firmware Installer](https://thepunderwoman.github.io/Amidala/firmware-installer/) and follow the on-screen steps.
+
+> **Note:** This flashes a fresh factory image and erases any saved settings (Wi-Fi, config, calibration) on the board — expected for first-time setup, but keep it in mind if you ever reuse it to reset a board later.
+
+### Option B: PlatformIO (for local development/customization)
+
 You'll need [PlatformIO](https://platformio.org/) installed (CLI or the VS Code extension).
 
 1. Clone or download the [Amidala Firmware repository](https://github.com/thePunderWoman/Amidala).
@@ -66,10 +79,6 @@ You'll need [PlatformIO](https://platformio.org/) installed (CLI or the VS Code 
 ```bash
 pio run --target upload
 ```
-
-The first flash must be done via USB. After that, firmware updates can be done wirelessly via the [Firmware Update](Firmware-Update) page.
-
-> **Note:** The first USB flash also programs the partition table. This only needs to happen once.
 
 ---
 
