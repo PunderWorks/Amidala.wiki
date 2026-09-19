@@ -44,20 +44,32 @@ Final step: In the controller menu, navigate to Device Info. Take the XBee SL va
 
 ### Programming Pocket / Stealth Controllers
 
-Each XBee Pocket Controller has its own XBee module that needs to be configured as a router (not coordinator). Stealth controllers directly wire the various buttons into the Xbee module, and otherwise has no MCU. So you'll need to do additional configuration to make them functional.
+Each XBee Pocket Controller has its own XBee module that needs to be configured as a router (not coordinator). Stealth controllers directly wire the various buttons into the Xbee module and otherwise has no MCU. So you'll need to do additional configuration to make them functional.
 
-1. Remove the XBee from the pocket controller and insert into an [XBee Explorer USB](https://www.sparkfun.com/sparkfun-xbee-explorer-usb.html)
-2. In Digi XBee Studio, configure:
+** For XBee 2 Pro modules **
 
-| Parameter | Value |
-|-----------|-------|
-| ID (PAN ID) | **Same PAN ID** as the board module |
-| CE | `0` — End device |
-| SM | `0` — No sleep (or `1` if battery-operated and the controller supports it) |
-| AP | `1` | - This __must__ match Amidala, which requires AP mode 1.
-| DH/DL | Set to the address of the Amidala board XBee |
+These should still work if you're running older XBee 2 pro modules, but you'll need to force them to forget and join a new network.
 
-3. Write settings, reinsert into the controller.
+1. Make sure Amidala is powered on so the coordinator is active.
+2. Remove the XBee from the pocket controller and insert into an [XBee Explorer USB](https://www.sparkfun.com/sparkfun-xbee-explorer-usb.html).
+3. In Digi XBee Studio, Ensure the PAN ID is set and matches Amidala's PAN ID.
+4. In Digi XBee Studio, Trigger the leaving of the prior network and rejoining of the new network.
+5. Wait for it to connect to the new PAN ID network.
+6. Re-insert the module into your controller.
+6. Repeat with second controller XBee Module.
+
+You should be all set for the Xbee 2 Pro modules
+
+** For XBee 3 Pro modules **
+
+1. Make sure Amidala is powered on so the coordinator is active.
+2. Remove the XBee from the pocket controller and insert into an [XBee Explorer USB](https://www.sparkfun.com/sparkfun-xbee-explorer-usb.html).
+3. Download the [XBee Stealth Profile](https://github.com/thePunderWoman/Amidala/blob/main/xbee/stealth-profile.xpro) provided in the repo.
+4. In Digi XBee Studio, Apply the downloaded profile to the module.
+5. In Digi XBee Studio, Ensure the PAN ID is set and matches Amidala's PAN ID.
+6. Apply all settings and let the module connect to the PAN ID network.
+6. Re-insert the module into your controller.
+6. Repeat with second controller XBee Module.
 
 ---
 
