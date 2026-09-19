@@ -42,7 +42,7 @@ You should see a few messages as the controller joins the network and ends with 
 
 Final step: In the controller menu, navigate to Device Info. Take the XBee SL value and enter it in Amidala's Connectivity menu under "XBee Remotes". You can pick whichever is which for left hand or right hand.
 
-## Programming Pocket / Stealth Controllers
+### Programming Pocket / Stealth Controllers
 
 Each XBee Pocket Controller has its own XBee module that needs to be configured as a router (not coordinator). Stealth controllers directly wire the various buttons into the Xbee module, and otherwise has no MCU. So you'll need to do additional configuration to make them functional.
 
