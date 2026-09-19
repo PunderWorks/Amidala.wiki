@@ -46,7 +46,7 @@ Final step: In the controller menu, navigate to Device Info. Take the XBee SL va
 
 Each XBee Pocket Controller has its own XBee module that needs to be configured as a router (not coordinator). Stealth controllers directly wire the various buttons into the Xbee module and otherwise has no MCU. So you'll need to do additional configuration to make them functional.
 
-** For XBee 2 Pro modules **
+**For XBee 2 Pro modules**
 
 These should still work if you're running older XBee 2 pro modules, but you'll need to force them to forget and join a new network.
 
@@ -55,12 +55,13 @@ These should still work if you're running older XBee 2 pro modules, but you'll n
 3. In Digi XBee Studio, Ensure the PAN ID is set and matches Amidala's PAN ID.
 4. In Digi XBee Studio, Trigger the leaving of the prior network and rejoining of the new network.
 5. Wait for it to connect to the new PAN ID network.
-6. Re-insert the module into your controller.
-6. Repeat with second controller XBee Module.
+6. Take note of the SL (Serial Low) value. This will need to be added to Amidala in the Connectivity settings for which controller it is.
+7. Re-insert the module into your controller.
+8. Repeat with second controller XBee Module.
 
-You should be all set for the Xbee 2 Pro modules
+You should be all set for the Xbee 2 Pro modules.
 
-** For XBee 3 Pro modules **
+**For XBee 3 Pro modules**
 
 1. Make sure Amidala is powered on so the coordinator is active.
 2. Remove the XBee from the pocket controller and insert into an [XBee Explorer USB](https://www.sparkfun.com/sparkfun-xbee-explorer-usb.html).
@@ -68,8 +69,11 @@ You should be all set for the Xbee 2 Pro modules
 4. In Digi XBee Studio, Apply the downloaded profile to the module.
 5. In Digi XBee Studio, Ensure the PAN ID is set and matches Amidala's PAN ID.
 6. Apply all settings and let the module connect to the PAN ID network.
-6. Re-insert the module into your controller.
-6. Repeat with second controller XBee Module.
+7. Take note of the SL (Serial Low) value. This will need to be added to Amidala in the Connectivity settings for which controller it is.
+8. Re-insert the module into your controller.
+9. Repeat with second controller XBee Module.
+
+You should be all set for the Xbee 3 Pro modules.
 
 ---
 
