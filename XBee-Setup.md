@@ -1,5 +1,3 @@
-# XBee Setup
-
 Amidala uses XBee 3 modules for wireless control. The board has a native XBee slot (SPI), so no USB or serial adapter is needed on the droid side.
 
 ---
