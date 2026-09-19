@@ -61,7 +61,7 @@ Each XBee Pocket Controller has its own XBee module that needs to be configured 
 
 ---
 
-## Pairing in the Web UI
+### Pairing in the Web UI
 
 Once both modules are programmed with matching PAN IDs, go to **Connectivity** in the web UI. The XBee addresses of connected controllers will appear there, and you can assign which controller is Drive and which is Dome.
 
