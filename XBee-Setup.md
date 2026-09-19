@@ -46,7 +46,7 @@ Each XBee Pocket Controller has its own XBee module that needs to be configured 
 
 **For XBee 2 Pro modules**
 
-These should still work if you're running older XBee 2 pro modules, but you'll need to force them to forget and join a new network.
+Amidala does require XBee 3 modules, but Stealth controllers can work with older XBee 2 modules or XBee 3 modules. If you're using your pre-configured XBee 2 pro modules that were already set up with your existing Stealth controllers, you'll need to force them to forget and join the new network.
 
 1. Make sure Amidala is powered on so the coordinator is active.
 2. Remove the XBee from the pocket controller and insert into an [XBee Explorer USB](https://www.sparkfun.com/sparkfun-xbee-explorer-usb.html).
