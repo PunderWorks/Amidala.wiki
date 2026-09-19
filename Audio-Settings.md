@@ -23,6 +23,9 @@ Set via the **Audio System** dropdown. A restart is required after changing this
 | **Muse Mode** | Enable/disable random ambient background playback |
 | **Muse Interval Min/Max** | Time range (seconds) between random ambient sound triggers |
 
+
+Note: if you're using HCR with a Wireless Communication Board (WCB) and using the WCB Native HCR functionality, be sure to toggle the setting on Amidala's audio page to specify that you're using a WCB for it. This enables the proper message wrapping for this feature.
+
 ---
 
 ## Sound Banks
