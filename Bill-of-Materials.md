@@ -1,6 +1,6 @@
 # Bill of Materials
 
-Parts needed to populate a fabricated **AmidalaShield** PCB and get it ready to plug in and flash. This covers the connectors you solder to the board plus the pluggable modules (ESP32-S3 devkit, XBee3 radios, antennas) — not PCB fabrication itself. If you're ordering bare boards or assembly from a fab, see the [PCB repo](https://github.com/thePunderWoman/Amidala/tree/main/PCB) for gerbers.
+Parts needed to populate a fabricated **AmidalaShield** PCB and get it ready to plug in and flash. This covers the connectors you solder to the board plus the pluggable modules (ESP32-S3 devkit, XBee3 radios, antennas) — not PCB fabrication itself. If you're ordering bare boards or assembly from a fab, see the [PCB repo](https://github.com/PunderWorks/Amidala/tree/main/PCB) for gerbers.
 
 ---
 
@@ -59,7 +59,7 @@ These aren't soldered — they plug into the sockets above.
 | **N16R8** (recommended) | 16MB flash / 8MB PSRAM | [ESP32-S3 DevKitC, N16R8, external antenna, USB-C (3-pack)](https://www.amazon.com/dp/B0G8HJPF69) |
 | N8R2 (backup) | 8MB flash / 2MB PSRAM — lower cost, less headroom. Same DevKitC-1 form factor/pinout. | Search for an **ESP32-S3-DevKitC-1-N8R2** listing |
 
-Must be the DevKitC-1 form factor (2×22-pin 2.54mm headers) to fit the board's sockets. See [platformio.ini](https://github.com/thePunderWoman/Amidala/blob/main/platformio.ini) — flash/PSRAM size is baked in at build time, so pick the matching PlatformIO environment (`esp32s3-n16r8` or `esp32s3-n8r2`) for whichever variant you buy.
+Must be the DevKitC-1 form factor (2×22-pin 2.54mm headers) to fit the board's sockets. See [platformio.ini](https://github.com/PunderWorks/Amidala/blob/main/platformio.ini) — flash/PSRAM size is baked in at build time, so pick the matching PlatformIO environment (`esp32s3-n16r8` or `esp32s3-n8r2`) for whichever variant you buy.
 
 ### XBee3 Modules (× 2 — drive controller + dome controller)
 
@@ -79,4 +79,4 @@ This is the firmware-required variant — see [XBee Setup](XBee-Setup): Amidala 
 
 - [XBee Setup](XBee-Setup) — programming the XBee3 modules once you have them
 - [Getting Started](Getting-Started) — flashing firmware and first boot
-- [PCB repo](https://github.com/thePunderWoman/Amidala/tree/main/PCB) — schematics, gerbers, and the GPIO table
+- [PCB repo](https://github.com/PunderWorks/Amidala/tree/main/PCB) — schematics, gerbers, and the GPIO table

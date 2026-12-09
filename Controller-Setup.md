@@ -11,7 +11,7 @@ The **Controllers** page has a **Controller Type** dropdown declaring what hardw
 | Option | Status |
 |--------|--------|
 | **XBee Pocket Remote** (default) | Full support — see below. |
-| **Snips Controllers** | Placeholder only. The [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers) hardware/firmware protocol is still in development (prototype boards only) — selecting this reserves your preference, but there's no button mapping wired up yet. |
+| **Snips Controllers** | Placeholder only. The [Snips Controllers](https://github.com/PunderWorks/SnipsControllers) hardware/firmware protocol is still in development (prototype boards only) — selecting this reserves your preference, but there's no button mapping wired up yet. |
 | **Bluetooth Gamepad** | Drive-side buttons (face buttons + L3 → slots 1-5 below) dispatch through the same action system as XBee. Dome-side buttons (slots 6-9) and gesture input are **not yet supported** over Bluetooth — those require a physical XBee dome remote. The analog sticks already worked as a drive/dome fallback before this setting existed. |
 | **RC (PPM)** | Button dispatch shares the same model as XBee (see Controller Buttons below) once an RC receiver is engaged. Note: RC engagement currently has a separate, unrelated firmware gap that keeps it from actually activating on stock hardware — track that under its own issue rather than this setting. |
 

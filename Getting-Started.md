@@ -49,7 +49,7 @@ Set via `DRIVE_SYSTEM` in `drive_config.h` (compile-time choice).
 
 Configuration lives in a file called `config.txt` on the micro SD card. Create the file and add the settings you need. Start minimal — most defaults are sensible.
 
-**Migrating from a Stealth RC or OG Amidala config?** Use the **[Config Converter wizard](https://thepunderwoman.github.io/Amidala/config-converter/)** — it handles renamed keys, splits joystick calibration values, and walks you through naming any serial strings. Download the converted file and drop it on your SD card.
+**Migrating from a Stealth RC or OG Amidala config?** Use the **[Config Converter wizard](https://punderworks.github.io/Amidala/config-converter/)** — it handles renamed keys, splits joystick calibration values, and walks you through naming any serial strings. Download the converted file and drop it on your SD card.
 
 A fully annotated reference config is available at [`example_config.txt`](../example_config.txt) in the repo.
 
@@ -61,10 +61,10 @@ The first flash must be done via USB — it's what programs the partition table.
 
 ### Option A: Firmware Installer wizard (recommended for most users)
 
-The **[Amidala Firmware Installer](https://thepunderwoman.github.io/Amidala/firmware-installer/)** builds and flashes the latest release straight from your browser over USB — no toolchain to install. Requires a Chromium-based browser (Chrome, Edge, Opera) since it uses Web Serial.
+The **[Amidala Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/)** builds and flashes the latest release straight from your browser over USB — no toolchain to install. Requires a Chromium-based browser (Chrome, Edge, Opera) since it uses Web Serial.
 
 1. Connect the Amidala PCB to your computer via USB.
-2. Open the [Firmware Installer](https://thepunderwoman.github.io/Amidala/firmware-installer/) and follow the on-screen steps.
+2. Open the [Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/) and follow the on-screen steps.
 
 > **Note:** This flashes a fresh factory image and erases any saved settings (Wi-Fi, config, calibration) on the board — expected for first-time setup, but keep it in mind if you ever reuse it to reset a board later.
 
@@ -72,7 +72,7 @@ The **[Amidala Firmware Installer](https://thepunderwoman.github.io/Amidala/firm
 
 You'll need [PlatformIO](https://platformio.org/) installed (CLI or the VS Code extension).
 
-1. Clone or download the [Amidala Firmware repository](https://github.com/thePunderWoman/Amidala).
+1. Clone or download the [Amidala Firmware repository](https://github.com/PunderWorks/Amidala).
 2. Connect the Amidala PCB to your computer via USB.
 3. Run:
 

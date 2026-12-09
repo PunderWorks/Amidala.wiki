@@ -35,7 +35,7 @@ Amidala uses a dual-partition OTA layout (`ota_0` / `ota_1`). The new firmware i
 
 ## First Flash (USB)
 
-The very first flash must be done via USB to program the partition table. After that, all future updates can be done wirelessly. See [Getting Started — Flash the Firmware](Getting-Started#3-flash-the-firmware) for both ways to do this: the browser-based [Firmware Installer](https://thepunderwoman.github.io/Amidala/firmware-installer/) (no toolchain required), or PlatformIO:
+The very first flash must be done via USB to program the partition table. After that, all future updates can be done wirelessly. See [Getting Started — Flash the Firmware](Getting-Started#3-flash-the-firmware) for both ways to do this: the browser-based [Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/) (no toolchain required), or PlatformIO:
 
 ```bash
 pio run --target upload

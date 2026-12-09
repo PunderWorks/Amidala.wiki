@@ -6,11 +6,11 @@ Welcome! Use the links below to find what you need.
 
 ## Tools & Wizards
 
-**[Amidala Wizards →](https://thepunderwoman.github.io/Amidala/)**
+**[Amidala Wizards →](https://punderworks.github.io/Amidala/)**
 
 Browser-based tools — no installation required.
 
-- **[Config Converter](https://thepunderwoman.github.io/Amidala/config-converter/)** — migrate a Stealth RC or OG Amidala config to the current format automatically
+- **[Config Converter](https://punderworks.github.io/Amidala/config-converter/)** — migrate a Stealth RC or OG Amidala config to the current format automatically
 - **Firmware Installer** *(coming soon)* — flash Amidala to an ESP32 S3 devkit over USB without a toolchain
 
 ---
