@@ -1,32 +1,14 @@
 # Dome Drive — Classic Roam-a-dome
 
-The Roam-a-dome integration uses an RDH serial position sensor to track dome angle. Unlike the RoboClaw encoder drive, it doesn't require an encoder motor — the position sensor reads dome angle directly.
+Uses an RDH serial position sensor instead of an encoder motor.
 
----
+## Setup
 
-## Hardware
-
-- Roam-a-dome (or compatible RDH serial) position sensor
-- Connect to the serial header configured for `RDH_SERIAL` in `drive_config.h`
-
----
-
-## Configuration
-
-Enable in `drive_config.h`:
-
-```cpp
-#define RDH_SERIAL Serial2
-```
-
-Dome commands (home, random, go-to-angle) are passed through to the RDH device via serial.
-
----
+1. Wire the RDH device to a free UART header (`Serial 1` or `Serial 2`).
+2. Define `RDH_SERIAL` (e.g. `#define RDH_SERIAL Serial2`) in `drive_config.h` and rebuild.
 
 ## Capabilities
 
-- Home positioning
+- Home positioning (`domehome` on [Drive Systems](Drive-Systems) → Dome)
 - Random seek mode
 - Absolute angle targeting
-
-Position feedback comes from the RDH sensor rather than encoder ticks.

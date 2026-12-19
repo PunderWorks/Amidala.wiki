@@ -1,94 +1,68 @@
 # Getting Started
 
-This page walks you through setting up Amidala for the first time — from hardware choices through your first Wi-Fi connection.
-
----
+Four steps from bare board to driving your droid.
 
 ## 1. Choose Your Hardware
 
-### Audio
+### Board Variant
 
-| Option | Description |
-|--------|-------------|
-| **HCR** (default) | Human Cyborg Relations vocalizer board. Three independent channels (Voice, Ambient, Background) with emotion, emote, and Muse ambient playback modes. Recommended for most builds. |
-| **VMusic2** | USB-based audio. Sound banks are organised as folders on a USB drive. |
+| Board | Best For | Key Differences |
+| --- | --- | --- |
+| **Amidala V2** | Full builds | Native PCM5102A audio + 3.5 mm jack, I²C header, SPI header, `GP 1–3` / PPM headers |
+| **Amidala V2 Lite** | Compact / HCR builds | 13 mm narrower; drops native audio, I²C, SPI, and `GP 1–3` (assign PPM to a Servo header) |
 
-Set `audio=hcr` or `audio=vmusic` in your `config.txt`.
+See [Bill of Materials](Bill-of-Materials) for the full comparison and parts list.
 
-### Dome Drive
+### Compile-Time Motor Options
 
-| Option | Description |
-|--------|-------------|
-| **RoboClaw + Encoder** | Closed-loop control. Requires a Pololu encoder motor, RoboClaw motor controller, and a hall-effect sensor. Supports automatic homing, calibration, random wander, and absolute positioning. Recommended for precision builds. See [Dome Drive — RoboClaw](Dome-Drive-RoboClaw). |
-| **Basic PWM / Syren 10** | Simple open-loop speed controller. No position feedback. See [Dome Drive — PWM](Dome-Drive-PWM). |
-| **Roam-a-dome** | RDH serial position sensor. See [Dome Drive — Roam-a-dome](Dome-Drive-Roam-A-Dome). |
+Selected when flashing (everything else is configured in the web UI):
 
-### Foot Drive
+| Foot Drive (`DRIVE_SYSTEM`) | Dome Drive (`DOME_DRIVE`) |
+| --- | --- |
+| `roboteq_pwm` *(default)* | `roboclaw` *(default — closed-loop + homing)* |
+| `pwm` (RC ESC, controller mixes) | `pwm` (open-loop / Syren 10) |
+| `saber` (Sabertooth packet serial) | `saber` (Sabertooth / Syren packet serial) |
+| `roboteq_serial` | — |
+| `roboteq_pwm_serial` (hybrid) | — |
 
-| Option | Description |
-|--------|-------------|
-| **PWM** (default) | Standard PWM motor controller (e.g. Dimension Engineering Sabertooth in RC mode). |
-| **Sabertooth Serial** | Packet-serial mode for a Sabertooth controller. |
-| **RoboteQ PWM** | RoboteQ controller driven by PWM signals. |
-| **RoboteQ Serial** | RoboteQ controller driven via serial. |
-| **RoboteQ PWM+Serial** | Hybrid mode. |
+### Runtime Options (Web UI)
 
-Set via `DRIVE_SYSTEM` in `drive_config.h` (compile-time choice).
+- **Audio:** HCR vocalizer (V2 & V2 Lite) or Amidala native SD player (V2 only).
+- **Controllers:** Snips, XBee Pocket / Stealth, Bluetooth HID gamepad, or RC (PPM).
 
-### Controller
+## 2. Flash Firmware (First Flash via USB-C)
 
-| Option | Description |
-|--------|-------------|
-| **XBee Pocket Controllers** | Two XBee 3 Pocket (Stealth) controllers — one for drive, one for dome. Recommended. See [XBee Setup](XBee-Setup). |
-| **Bluetooth Gamepad** | Standard Bluetooth HID gamepad. Pair via the Connectivity page in the web UI. |
-| **RC (PPM)** | Analog RC receiver connected to the PPM input. |
+USB-C is only needed once to write the bootloader and partition table. Later updates run over Wi-Fi on [Firmware Update](Firmware-Update).
 
----
+### Option A: Browser Firmware Installer *(recommended)*
 
-## 2. Initial Config File
+Requires Chrome, Edge, or Opera.
 
-Configuration lives in a file called `config.txt` on the micro SD card. Create the file and add the settings you need. Start minimal — most defaults are sensible.
+1. Open **[Amidala Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/)**.
+2. Pick **Board** (`V2` or `V2 Lite`), **Drive system**, and **Dome drive**.
+3. Plug in USB-C. Hold **BOOT**, tap **RESET**, release **BOOT**.
+4. Click **Connect**, pick the serial port, then **Flash Firmware**.
 
-**Migrating from a Stealth RC or OG Amidala config?** Use the **[Config Converter wizard](https://punderworks.github.io/Amidala/config-converter/)** — it handles renamed keys, splits joystick calibration values, and walks you through naming any serial strings. Download the converted file and drop it on your SD card.
+> Writes the full `*-factory.bin` image and erases saved settings. V2 and V2 Lite images are not interchangeable.
 
-A fully annotated reference config is available at [`example_config.txt`](../example_config.txt) in the repo.
-
----
-
-## 3. Flash the Firmware
-
-The first flash must be done via USB — it's what programs the partition table. After that, firmware updates can be done wirelessly via the [Firmware Update](Firmware-Update) page. There are two ways to do this first flash:
-
-### Option A: Firmware Installer wizard (recommended for most users)
-
-The **[Amidala Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/)** builds and flashes the latest release straight from your browser over USB — no toolchain to install. Requires a Chromium-based browser (Chrome, Edge, Opera) since it uses Web Serial.
-
-1. Connect the Amidala PCB to your computer via USB.
-2. Open the [Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/) and follow the on-screen steps.
-
-> **Note:** This flashes a fresh factory image and erases any saved settings (Wi-Fi, config, calibration) on the board — expected for first-time setup, but keep it in mind if you ever reuse it to reset a board later.
-
-### Option B: PlatformIO (for local development/customization)
-
-You'll need [PlatformIO](https://platformio.org/) installed (CLI or the VS Code extension).
-
-1. Clone or download the [Amidala Firmware repository](https://github.com/PunderWorks/Amidala).
-2. Connect the Amidala PCB to your computer via USB.
-3. Run:
+### Option B: PlatformIO
 
 ```bash
-pio run --target upload
+pio run -e esp32s3-v2 -t upload      # Amidala V2
+pio run -e esp32s3-v2lite -t upload  # Amidala V2 Lite
 ```
 
----
+## 3. Connect to the Web UI
 
-## 4. Connect to Wi-Fi
+1. Power on Amidala (`5 V` on the WAGO terminal, or USB-C for setup).
+2. Join Wi-Fi network **`Amidala`** (default password **`Astromech`**).
+3. Open **http://amidala.local** (or **http://192.168.4.1**).
 
-After booting for the first time, Amidala creates a Wi-Fi access point:
+## 4. First-Boot Checklist
 
-- **SSID:** `Amidala` (configurable)
-- **Password:** `Astromech` (configurable — set `wifipassword=` in `config.txt` ahead of time, or change it later on the Connectivity page)
-
-Connect your phone or laptop to that network and open **http://amidala.local** in a browser. If mDNS doesn't resolve, try **http://192.168.4.1**.
-
-From there you can configure everything through the web UI. See [Web Configuration](Web-Configuration) for a page-by-page guide.
+- **Migrating an old config?** Convert it with the [Config Converter](https://punderworks.github.io/Amidala/config-converter/), then upload on [Backup & Restore](Backup-and-Restore).
+- **XBee:** Open [Connectivity](Connectivity) → set as Coordinator + PAN ID, then pair remotes ([XBee Setup](XBee-Setup)).
+- **Serial & I²C:** Assign motor/DPS/Maestro ports and I²C on [Serial & I²C](Serial-and-I2C).
+- **Audio & Controllers:** Pick audio backend on [Audio](Audio-Settings) and map controls on [Controllers](Controller-Setup).
+- **RoboClaw Dome:** Home and run **Calibrate Home** on [Drive Systems](Drive-Systems) → Dome.
+- **Daughter boards / Power:** Discover CAPI boards on [Network & CAN](Network-and-CAN) and check batteries on [Power](Power).

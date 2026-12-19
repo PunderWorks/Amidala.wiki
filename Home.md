@@ -1,74 +1,30 @@
 # Amidala Wiki
 
-Welcome! Use the links below to find what you need.
-
----
+Documentation for **Amidala V2** and **Amidala V2 Lite** droid-control boards and firmware.
 
 ## Tools & Wizards
 
 **[Amidala Wizards →](https://punderworks.github.io/Amidala/)**
 
-Browser-based tools — no installation required.
+- **[Firmware Installer](https://punderworks.github.io/Amidala/firmware-installer/)** — flash V2 or V2 Lite over USB-C from Chrome, Edge, or Opera (no toolchain needed)
+- **[Live Web UI Demo](https://punderworks.github.io/Amidala/demo/)** — try the full V2 web UI in your browser with no hardware
+- **[Config Converter](https://punderworks.github.io/Amidala/config-converter/)** — migrate Stealth RC or older Amidala configs
 
-- **[Config Converter](https://punderworks.github.io/Amidala/config-converter/)** — migrate a Stealth RC or OG Amidala config to the current format automatically
-- **Firmware Installer** *(coming soon)* — flash Amidala to an ESP32 S3 devkit over USB without a toolchain
+## Start Here
 
----
+- **[Getting Started](Getting-Started)** — choose V2 vs V2 Lite, flash firmware, connect to Wi-Fi
+- **[Bill of Materials](Bill-of-Materials)** — V2 vs V2 Lite comparison, connectors, pluggable parts
+- **[Web Configuration](Web-Configuration)** — connecting and full page index
 
-## Getting Started
+## Guides
 
-New to Amidala? Start here.
+- **[XBee Setup](XBee-Setup)** — board XBee 3 coordinator, Snips, and Pocket/Stealth pairing
+- **[Dome Drive](Dome-Drive)** — [RoboClaw](Dome-Drive-RoboClaw) · [PWM / Syren 10](Dome-Drive-PWM) · [Roam-a-dome](Dome-Drive-Roam-A-Dome)
 
-**[Getting Started →](Getting-Started)**
+## Configuration
 
-Covers hardware choices, initial configuration, flashing firmware, and connecting to Wi-Fi for the first time.
+[Audio](Audio-Settings) · [Commands](Commands) · [Connectivity](Connectivity) · [Controllers](Controller-Setup) · [Drive Systems](Drive-Systems) · [Gadgets](Gadgets) · [Pins](Pins) · [RC Radio](RC-Radio) · [Safety](Safety) · [Serial & I²C](Serial-and-I2C) · [Servos](Servos)
 
----
+## Tools
 
-## Dome Drive
-
-**[Dome Drive Overview →](Dome-Drive)**
-
-- [RoboClaw Encoder Drive](Dome-Drive-RoboClaw) — closed-loop control with hall sensor homing
-- [Basic PWM / Syren 10](Dome-Drive-PWM) — simple speed controller
-- [Classic Roam-a-dome](Dome-Drive-Roam-A-Dome) — RDH serial position sensor
-
----
-
-## XBee Setup
-
-**[XBee Setup →](XBee-Setup)**
-
-Supported modules, programming the board XBee, and programming Pocket/Stealth controllers.
-
----
-
-## Bill of Materials
-
-**[Bill of Materials →](Bill-of-Materials)**
-
-Headers, sockets, and pluggable modules (ESP32-S3 devkit, XBee3 radios, antennas) needed to populate a fabricated AmidalaShield PCB.
-
----
-
-## Web Configuration
-
-**[Web Configuration →](Web-Configuration)**
-
-Page-by-page guide to every screen in the browser interface.
-
-- [General Settings](General-Settings)
-- [Audio Settings](Audio-Settings)
-- [Dome Drive Configuration](Dome-Drive-Configuration)
-- [Controller Setup & Button Mapping](Controller-Setup)
-- [Servos](Servos)
-- [Pins](Pins)
-- [Serial Ports](Serial-Ports)
-- [Connectivity](Connectivity)
-- [Serial Commands](Serial-Commands)
-- [Gadgets](Gadgets)
-- [Droid Control](Droid-Control)
-- [Serial Monitor](Serial-Monitor)
-- [Firmware Update](Firmware-Update)
-- [Safety](Safety)
-- [Droid Status](Droid-Status)
+[Backup & Restore](Backup-and-Restore) · [Debugging](Debugging) · [Droid Control](Droid-Control) · [Droid Status](Droid-Status) · [Firmware Update](Firmware-Update) · [Monitor](Monitor) · [Network & CAN](Network-and-CAN) · [Power](Power) · [Sequences](Sequences) · [Sounds](Sounds)

@@ -1,43 +1,21 @@
 # Droid Control
 
-The Droid Control page lets you trigger droid actions live from the browser — useful for testing, demos, or situations where you want control without a physical remote.
+Path: `/droid-control`
 
----
+Live browser remote for triggering actions, spinning the dome, running sequences, and testing commands.
 
-## What You Can Do
+## Persistent Top Bar
 
-### Sound
+- **Volume slider (`0–100%`)** — live adjustment. HCR builds include a channel selector (**Global**, **Voice**, **Ch A**, **Ch B**).
 
-Trigger any sound bank directly. Select a bank and tap **Play** to fire a random track from it.
+## Tabs
 
-### HCR Emotes
+| Tab | What's Inside |
+| --- | --- |
+| **Favorites** *(default)* | Grid of starred commands from [Commands](Commands) |
+| **Dome** | Red **STOP**, live compass dial (`0°/90°/180°/270°`), **Face Front**, custom angle input, 8 angle presets (`0°–315°`), relative moves (`±45°`, `±90°`), **Toggle Random**, **Toggle Abs-Stick** |
+| **Sequences** | Link to [Sequences](Sequences), live running progress + **STOP** banner, saved timeline sequences, and non-hidden saved commands grouped by category |
+| **Gadgets** | Controls for enabled slots on [Gadgets](Gadgets) |
+| **HCR** *(HCR only)* | **Toggle Musing** + Happy, Sad, Mad, Scared (`Moderate` / `Strong`) |
 
-If you're using the HCR vocalizer, you can trigger emotes (Happy, Sad, Chatty, etc.) and toggle Muse mode from this page.
-
-### Dome Commands
-
-| Command | Effect |
-|---------|--------|
-| **Home** | Run the homing sweep (RoboClaw drive only) |
-| **Front** | Move the dome to the configured front position |
-| **Random** | Toggle random wander mode on/off |
-| **Stop** | Emergency stop dome motor |
-| **Go to angle** | Move to a specific heading (0–359°) |
-
-### Serial Strings
-
-Send any of your saved serial string templates directly. Useful for testing that commands are formatted correctly before assigning them to buttons.
-
-Commands are organized across three tabs:
-
-| Tab | What's shown |
-|-----|-------------|
-| **Favorites** | Commands you've starred on the Serial Commands page — quick access to your most-used strings. |
-| **Sequences** | All non-hidden commands, grouped by category. Commands marked hidden on the Serial Commands page are excluded. |
-| **Gadgets** | Commands whose category matches a defined gadget name, grouped by gadget. |
-
-See [Serial Commands](Serial-Commands) for how to mark favorites, hide commands, and assign categories.
-
-### Digital Outputs
-
-Toggle any of the four digital output pins on or off.
+> **Looking for these?** Global **E-STOP** is in the top-right header (overlay on Home). **Calibrate Home** is on [Drive Systems](Drive-Systems) → Dome. Audio files are on [Sounds](Sounds).

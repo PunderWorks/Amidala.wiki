@@ -1,69 +1,64 @@
 # Connectivity
 
-The Connectivity page manages all wireless connections: XBee controller pairing, Wi-Fi settings, and Bluetooth gamepad pairing.
+Path: `/config/connectivity`
 
----
+Manages XBee remotes and local radio settings, Wi-Fi AP, Bluetooth HID gamepads, and the WCB ESP-NOW mesh.
 
-## XBee Controllers
+## XBee Remotes & Module
 
-Once your XBee modules are programmed with matching PAN IDs (see [XBee Setup](XBee-Setup)), connected controllers will appear here with their XBee addresses.
+Setup walkthrough: [XBee Setup](XBee-Setup).
 
-| Setting | Description |
-|---------|-------------|
-| **Drive Controller Address** | XBee 64-bit address of the controller assigned to drive |
-| **Dome Controller Address** | XBee 64-bit address of the controller assigned to dome |
+### Paired Remotes *(requires restart)*
 
-Tap **Pair** next to a discovered controller to assign it. The assignment is saved and persists across reboots.
+| Setting | Key | Format | Purpose |
+| --- | --- | --- | --- |
+| **Right** | `xbr` | 8 hex digits (`SL`) | Drive Pocket remote or Right Snips controller |
+| **Left** | `xbl` | 8 hex digits (`SL`) | Dome Pocket remote or Left Snips controller |
 
----
+### Live XBee Module Panel *(SPI AT commands, saved to XBee NVRAM)*
 
-## Wi-Fi
+| Field | Action |
+| --- | --- |
+| **PAN ID** (`ID`) | Hex ID (`1–16` digits); must match all controllers |
+| **Role** (`CE`/`SM`/`NJ`) | Click **Set as Coordinator** if not already coordinator |
+| **Joining** (`NJ`) | Coordinator only — click **Keep Open** (`0xFF`) so remotes can join anytime |
+| **Encryption** (`EE`) | Shows On/Off; **Turn Off** disables without clearing key |
+| **Link Key** (`KY`) | 1–16 chars (`A–Z`, `0–9`, space, `-`); sets key, turns encryption on, mirrors hex to `xbeekey` |
 
-| Setting | Description |
-|---------|-------------|
-| **SSID** | The name of the Wi-Fi network Amidala broadcasts. Default: `Amidala`. |
-| **Password** | Wi-Fi password. Default: `Astromech`. Leave blank for an open network. |
-| **Hostname** | mDNS hostname. Default: `amidala` (resolves as `http://amidala.local`). |
-| **Channel** | Optional. The Wi-Fi AP's radio channel (1–13). If you're using [WCB Client](#wcb-client-mesh-network), this **must** match the mesh's channel — WCB mesh channels only go up to 11, so don't pick 12 or 13 if WCB Client is enabled. See the WCB section below for why this matters. |
+## WiFi Access Point
 
-Changes take effect after a restart.
+All Wi-Fi settings require a **restart**.
 
----
+| Setting | Key | Range / Limits | Default |
+| --- | --- | --- | --- |
+| **Enable WiFi AP** | `wifion` | On / Off | On (`y`) |
+| **SSID** | `wifissid` | Max 32 chars | `amidala` |
+| **Password** | `wifipassword` | 8–64 chars | `Astromech` |
+| **Channel** | `wifichannel` | `1–13` | `1` |
 
-## WCB Client (Mesh Network)
-
-[WCB](https://github.com/greghulette/WCBClient) (Wireless Communication Board) is an ESP-NOW mesh that lets multiple boards on the same droid — e.g. an Amidala body controller and a separate dome or peripheral controller — exchange commands wirelessly without a wired serial link between them.
-
-| Setting | Description |
-|---------|-------------|
-| **Enable WCB Client** | Turns mesh networking on. Everything below only applies once this is on. |
-| **MAC Octet 2 / MAC Octet 3 (HEX)** | Two hex bytes (`00`–`FF`) that identify this droid's mesh. **Must be identical on every board in the mesh** — boards with mismatched octets simply won't see each other. |
-| **Mesh Password** | Shared secret for the mesh (max 39 chars). Must also match across all boards. |
-| **WCB Quantity** | How many boards are expected on this mesh in total. |
-| **This Device ID** | This board's numeric ID on the mesh (1–19, or 20 for the special slot). Every board needs a unique ID. |
-| **Outbound Destination** | Where Amidala sends its outbound commands: the wired `UART0` link (the traditional body-controller-out serial), or the `WCB Mesh`. |
-
-### Wi-Fi channel coordination
-
-ESP32 boards have one physical radio, and the Wi-Fi access point and the WCB mesh (ESP-NOW) share it — they must be on the same channel. Amidala's Wi-Fi AP always comes up first at boot, so it owns whatever channel is set in the **Channel** field above; WCB Client is then told to expect that same channel. If the two don't match — e.g. every board defaulted to different channels, or WCB's fleet is actually running on a different channel than this board's Wi-Fi — the mesh won't connect, and the firmware logs a warning to the [Serial Monitor](Serial-Monitor)'s **LOG** view.
-
-**If you're setting up a WCB mesh:** pick one channel (1–11) and set it explicitly in the Wi-Fi **Channel** field on every board — don't leave it blank/default and assume they'll agree.
-
-### Status
-
-Right below the WCB Client settings on this page, a **Mesh** status row shows whether the mesh is currently connected (a green dot and "Connected" once it's actually joined) along with this board's Device ID out of the configured quantity.
-
----
+> **WCB channel rule:** Wi-Fi AP and WCB (ESP-NOW) share one radio. If WCB Client is enabled, pick a fixed channel in **`1–11`** on every board (not `12` or `13`).
 
 ## Bluetooth Controller
 
-Amidala supports standard Bluetooth HID gamepads as an alternative to XBee controllers.
+| Setting | Key | Applies |
+| --- | --- | --- |
+| **Enable Bluetooth Controller** | `btcontrolleron` | Live |
 
-To pair:
-1. Put your Bluetooth gamepad in pairing mode
-2. Click **Scan** on this page
-3. Select your controller from the list
+1. Put your gamepad in pairing mode.
+2. Click **Scan** (6 s BLE HID scan).
+3. Click **Pair** next to your controller (saves `btaddr` and reconnects on future boots). Use **Forget** to clear.
 
-The paired controller's address is saved. On subsequent boots, Amidala automatically reconnects.
+## WCB Client (Mesh Network)
 
-The **Droid Status** page shows whether the Bluetooth controller is currently connected.
+Connects Amidala to a [WCB](https://github.com/greghulette/WCBClient) ESP-NOW mesh. Status row shows connection state and `Device ID: X of Y`.
+
+| Setting | Key | Range / Notes | Applies |
+| --- | --- | --- | --- |
+| **Enable WCB Client** | `wcbenable` | On / Off (`n`) | Live on first enable |
+| **MAC Octet 2 / 3 (HEX)** | `wcboct2` / `wcboct3` | `00–FF` — must match all WCB boards | Restart if already running |
+| **Mesh Password** | `wcbpassword` | Max 39 chars, required | Restart if already running |
+| **WCB Quantity** | `wcbquantity` | `0–19` (must be `≥ 1` to join) | Restart if already running |
+| **This Device ID** | `wcbid` | `1–19` (or `20` special slot) | Restart if already running |
+| **Outbound Destination** | `outboundserial` | `0` Wired (`Serial 3`), `1` WCB Mesh | Live *(falls back to wired if offline)* |
+
+*(Changing any of the 5 mesh identity fields after WCB is already running triggers the shared **Restart Required** banner.)*

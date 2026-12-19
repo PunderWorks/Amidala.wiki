@@ -1,40 +1,18 @@
 # Droid Status
 
-The Droid Status page gives you a live snapshot of what's connected and what the droid is doing. It updates automatically every two seconds.
+Path: `/diagnostics` *(auto-refreshes every `2 s`)*
 
----
+Live health snapshot of the board, controllers, dome, power, network, and header I/O.
 
-## Connectivity
+## Sections
 
-Shows whether each wireless controller is currently connected:
-
-| Indicator | What it shows |
-|-----------|--------------|
-| **XBee Drive** | Whether the drive XBee Pocket Controller is connected |
-| **XBee Dome** | Whether the dome XBee Pocket Controller is connected |
-| **Bluetooth** | Whether a Bluetooth gamepad is connected |
-
-Each indicator shows **CONNECTED** (green) or **OFFLINE** (red).
-
----
-
-## Dome Position
-
-If you're running the RoboClaw encoder dome drive and the dome has been homed, this section shows:
-
-- **Current angle** — the dome's present heading in degrees
-- **Homed** — whether the home reference has been established this boot
-
-If the dome has not yet been homed, this shows **Not homed**.
-
----
-
-## Pin States
-
-The lower section of the page shows the live state of all digital I/O pins on the Amidala PCB:
-
-- Digital output pins (DOUT1–4) — HIGH or LOW
-- Analog input values (A1, A2)
-- Hall sensor state (for dome homing)
-
-This is useful for verifying wiring and checking that sensors are responding as expected.
+| Section | Shows |
+| --- | --- |
+| **Raised Errors & Alerts** | Green when clear; otherwise color-coded cards with **Inspect →** links for E-Stop, Power Stop, circuit alerts, Dome obstruction/homing/controller fault, unexpected restart, CAN bus fault, and CAPI prefix clashes |
+| **Device** | **Restart** button, **Last Start** reset reason (warns on crash/watchdog/brownout), **Free Heap** (`KB`) |
+| **Dome** | **Position** (`Obstructed`, `Homing…`, `Calibrating…`, `<deg>°`, `Not homed`) and **Hall Effect Sensor** state |
+| **Power** | Per-circuit summary (`V`, `% SOC`, `A`, or `Offline`) + link to [Power](Power) |
+| **Network** | **CAN Bus** state/node count and **Daughter Boards** registered/reporting + link to [Network & CAN](Network-and-CAN) |
+| **Connectivity** | `XBee Drive/Dome` (or `Snips Right/Left` with **battery `%` + charging status**; amber `≤20%`, red `≤10%`) and `Bluetooth` |
+| **Digital Outputs** | Live `HIGH` / `LOW` state for every header assigned `Digital Out` |
+| **Analog Inputs** | Raw ADC reading for every header assigned `Analog In` *(V2 only)* |

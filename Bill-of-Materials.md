@@ -1,82 +1,54 @@
-# Bill of Materials
+# Bill of Materials (V2 & V2 Lite)
 
-Parts needed to populate a fabricated **AmidalaShield** PCB and get it ready to plug in and flash. This covers the connectors you solder to the board plus the pluggable modules (ESP32-S3 devkit, XBee3 radios, antennas) — not PCB fabrication itself. If you're ordering bare boards or assembly from a fab, see the [PCB repo](https://github.com/PunderWorks/Amidala/tree/main/PCB) for gerbers.
+PCBWay assembles all SMD parts (ESP32-S3-WROOM-1-N16R8, USB-C, microSD slot, buttons, LED, TCAN334G, and on V2 the PCM5102A DAC + 3.5 mm jack). You only solder the through-hole connectors and plug in the XBee 3 and microSD card.
 
----
+Gerbers, stackup files, and 3D-printable solder jigs/standoffs live in [`PCB/`](https://github.com/PunderWorks/Amidala/tree/main/PCB).
 
-## Through-Hole Headers
+## V2 vs V2 Lite Comparison
 
-Breakaway headers, 2.54mm pitch. These are normally sold as long breakaway strips (e.g. 1×40) that you snap to length, so one or two strips covers the whole board.
+| Feature | Amidala V2 (`esp32s3-v2`) | Amidala V2 Lite (`esp32s3-v2lite`) |
+| --- | --- | --- |
+| **Size / Layers** | 99.8 × 80 mm, 4-layer ENIG, 4× M3 | 87 × 80 mm (13 mm narrower), 4-layer ENIG, 4× M3 |
+| **MCU / Memory** | ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM) | Same |
+| **USB** | USB-C native USB (`GPIO19/20`), ESD protected, powers 3.3 V logic only | Same (moved to left edge) |
+| **Power Input** | 5 V ±5% (`4.75–5.25 V`) on WAGO lever block; reverse-polarity & TVS protected | Same (WAGO faces down) |
+| **CAN Bus** | TCAN334G (`1 Mbit/s`), 2× JST-XH 3-pin daisy-chain, `TERM` jumper | Same |
+| **Native Audio** | TI PCM5102A I²S DAC + quiet 3.3 V LDO + 3.5 mm stereo line-out jack | **Not fitted** (HCR audio only) |
+| **microSD Slot** | Hirose push-push (`20 MHz` SPI for WAV streaming) | Same (`4 MHz` SPI) |
+| **XBee 3 (SPI)** | Socketed TH XBee 3 (`CS=21`, `ATTN=47`, always awake) | Same |
+| **Serial (UARTs)** | 3× JST-XH 4-pin (`Serial 1`, `Serial 2`, `Serial 3`/main), 5 V-safe RX | Same |
+| **I²C Header** | JST-XH 4-pin Qwiic-order (`3.3 V`, 4.7 kΩ pull-ups) | **Not fitted** |
+| **SPI Header** | 1×6 2.54 mm female socket (`3.3 V`) | **Not fitted** |
+| **GP 1–3 / PPM** | 3×3 2.54 mm header (all ADC1) + `GP3_VIO` (`3.3 V`/`5 V`) jumper | **Not fitted** (assign PPM to a Servo header) |
+| **Servo / PWM** | 4× dual-footprint (`JST-XH 3-pin` + `1×3 2.54 mm`), `1 A` shared `+5 V` | Same |
+| **Hall Header** | JST-XH 3-pin (`+5 V`, RC-filtered, pull-up) | Same |
+| **Controls / LED** | SMD `RESET`, `BOOT`, green `STATUS` LED (double-blink every 2 s) | Same |
 
-| Qty | Pins | Used for |
-|-----|------|----------|
-| 12 | 3-pin | Servo outputs, digital I/O, etc. |
-| 4 | 4-pin | Serial headers, Aux I2C |
-| 1 | 6-pin | SPI Header |
+> **Servo power note:** Servo and Hall `+5 V` pins share a `1 A` budget (fine for ESC signals and small accessories). Power high-torque servos from a separate supply.
 
----
+## Hand-Fit Connectors & Pluggable Parts
 
-## Pin Sockets — ESP32-S3 DevKit
+| Part | V2 Qty | V2 Lite Qty | Part Number / Source | Purpose |
+| --- | :---: | :---: | --- | --- |
+| **WAGO 2-pin lever terminal** | 1 | 1 | WAGO `2601-1102` (3.5 mm; Mouser `1089-2601-1102`) | `5 V` input from DroidPowerSense |
+| **JST-XH 4-pin vertical** | 4 | 3 | JST `B4B-XH-A(LF)(SN)` (LCSC `C144395`) | V2: `Serial 1–3` + `I2C`; Lite: `Serial 1–3` |
+| **JST-XH 3-pin vertical** | 7 | 7 | JST `B3B-XH-A(LF)(SN)` (LCSC `C144394`) | 2× CAN, 1× Hall, 4× Servo 1–4 |
+| **1×3 2.54 mm male header** | 5 | 4 | XFCN `PZ254V-11-03P` (LCSC `C2937625`) | V2: 4× Servo + `GP3_VIO`; Lite: 4× Servo |
+| **1×2 2.54 mm male header** | 1 | 1 | XFCN `PZ254V-11-02P` (LCSC `C492401`) | CAN `TERM` (120 Ω jumper) |
+| **3×3 2.54 mm male header** | 1 | — | Samtec `TSW-103-07-G-T` | `GP 1–3 / PPM` block (V2 only) |
+| **1×6 2.54 mm female socket** | 1 | — | BOOMELE `2.54-1*6PFemale` (LCSC `C40877`) | External SPI header (V2 only) |
+| **2.54 mm jumper shunt** | 2 | 1 | Würth `60900213421` (DigiKey `732-2678-ND`) | V2: `GP3_VIO` + `TERM`; Lite: `TERM` |
+| **1×10 2.00 mm XBee socket** | 2 | 2 | Sullins `NPPN101BFCN-RC` (LCSC `C5833884`) | Pair of sockets for 1× XBee 3 |
+| **XBee 3 TH module** *(plug-in)* | 1 | 1 | Digi `XB3-24Z8UT-J` (Mouser `888-XB3-24Z8UT-J`) | Wireless controller radio (+ U.FL/MHF1 antenna if U.FL variant) |
+| **microSD card** *(user)* | 1 | 1 | Standard microSD card | Config, servos, sequences, logs, V2 `/sounds` |
 
-**2 × 22-pin, 2.54mm pitch** female headers — the DevKit plugs into these.
+> **Antenna connector:** Buy **standard U.FL / MHF1** pigtails — not smaller MHF4/IPEX4 connectors used on M.2 Wi-Fi cards.
 
-Example: [Female PCB Header, 22-way, 2.54mm pitch (40-pack)](https://www.amazon.com/dp/B0CTKF8V53) — only 2 needed per board; the pack is sized for spares/multiple builds.
+## Printable Jigs & Standoffs
 
----
-
-## Pin Sockets — XBee
-
-**2 × 2mm pitch, 10-pin XBee socket** — one pair per XBee3 module (2 modules per board: drive + dome).
-
-[2mm 10-pin XBee Socket — SparkFun PRT-08272](https://www.sparkfun.com/2mm-10pin-xbee-socket.html) — $1.25 ea
-
----
-
-## Power Header
-
-**1 × 2-pin, 5mm pitch terminal block connector, 300V/10A**
-
-Example: [2-Pin 5mm Terminal Block Connector, 300V 10A (50-pack)](https://www.amazon.com/dp/B07CZYGQQ3)
-
----
-
-## Jumper Cap
-
-**1 × 2.54mm jumper cap/shunt** — sets the 3.3V/5V select header.
-
-Example: [2.54mm Jumper Caps (100-pack)](https://www.amazon.com/dp/B0BRK36G33)
-
----
-
-## Pluggable Modules
-
-These aren't soldered — they plug into the sockets above.
-
-### ESP32-S3 DevKit
-
-| Variant | Notes | Source |
-|---|---|---|
-| **N16R8** (recommended) | 16MB flash / 8MB PSRAM | [ESP32-S3 DevKitC, N16R8, external antenna, USB-C (3-pack)](https://www.amazon.com/dp/B0G8HJPF69) |
-| N8R2 (backup) | 8MB flash / 2MB PSRAM — lower cost, less headroom. Same DevKitC-1 form factor/pinout. | Search for an **ESP32-S3-DevKitC-1-N8R2** listing |
-
-Must be the DevKitC-1 form factor (2×22-pin 2.54mm headers) to fit the board's sockets. See [platformio.ini](https://github.com/PunderWorks/Amidala/blob/main/platformio.ini) — flash/PSRAM size is baked in at build time, so pick the matching PlatformIO environment (`esp32s3-n16r8` or `esp32s3-n8r2`) for whichever variant you buy.
-
-### XBee3 Modules (× 2 — drive controller + dome controller)
-
-[Digi XB3-24AUT](https://www.digikey.com/en/products/detail/digi/XB3-24AUT/13627551) — XBee3, 802.15.4 firmware, U.FL antenna connector. ~$38 ea.
-
-This is the firmware-required variant — see [XBee Setup](XBee-Setup): Amidala needs XBee 3 modules with SPI support, and 802.15.4 firmware specifically (not Zigbee/DigiMesh).
-
-### U.FL Antennas (× 2 — one per XBee module)
-
-[PCB Antenna, U.FL, 2.4GHz — SparkFun WRL-18086](https://www.sparkfun.com/pcb-antenna-u-fl-2-4ghz.html) — $1.95 ea. Small adhesive-backed PCB antenna on a 100mm U.FL pigtail — compact enough to stick inside a dome or body shell.
-
-> Make sure whatever U.FL antenna you buy uses the **standard-size U.FL/MHF1 connector** — the same family used by most RF modules (ESP-01, LoRa, etc.). Some newer antenna cables marketed for M.2 Wi-Fi cards use a smaller **4th-generation MHF4/IPEX4** connector, which looks similar but will not physically mate with the XBee3's U.FL connector.
-
----
+- Solder jigs: `amidala-v2-solder-jig.stl` / `amidala-v2-lite-solder-jig.stl` in `PCB/solder-jigs/`
+- 6 mm standoffs: `amidala-v2-standoff.stl` / `amidala-v2-lite-standoff.stl` in `PCB/standoffs/`
 
 ## Related
 
-- [XBee Setup](XBee-Setup) — programming the XBee3 modules once you have them
-- [Getting Started](Getting-Started) — flashing firmware and first boot
-- [PCB repo](https://github.com/PunderWorks/Amidala/tree/main/PCB) — schematics, gerbers, and the GPIO table
+- [Getting Started](Getting-Started) · [XBee Setup](XBee-Setup) · [Pins](Pins) · [Serial & I²C](Serial-and-I2C)

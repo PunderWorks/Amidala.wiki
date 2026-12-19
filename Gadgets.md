@@ -1,30 +1,31 @@
 # Gadgets
 
-Gadgets are downstream devices that receive serial commands from Amidala. Defining a gadget lets you give it a friendly name and assign it a set of serial strings, which then show up on the **Gadgets** tab of the Droid Control page and in button mapping dropdowns under that gadget's name.
+Path: `/config/gadgets`
 
----
+Enable up to 7 gadget slots and link commands from [Commands](Commands) so they appear under **Gadgets** on [Droid Control](Droid-Control).
 
-## Adding a Gadget
+## Gadget Slots
 
-On the Gadgets page, click **Add Gadget**. Give it a name (e.g. "WCB", "Periscope Controller").
+| Slot | Gadget | Options | Config Key |
+| :---: | --- | --- | --- |
+| 0 | **Periscope** | `Disabled` (`0`), `Uppity Spinner` (`2`) | `gadget=0,<type>` |
+| 1 | **Lifeform Scanner** | `Disabled` (`0`), `Enabled` (`1`) | `gadget=1,<type>,<cmd_idx...>` |
+| 2 | **Lightsaber Launcher** | `Disabled` / `Enabled` | `gadget=2,...` |
+| 3 | **Bubble Gun** | `Disabled` / `Enabled` | `gadget=3,...` |
+| 4 | **Zapper Arm** | `Disabled` / `Enabled` | `gadget=4,...` |
+| 5 | **Gripper** | `Disabled` / `Enabled` | `gadget=5,...` |
+| 6 | **Data Probe** | `Disabled` / `Enabled` | `gadget=6,...` |
 
----
+## Periscope — Uppity Spinner
 
-## Linking Serial Commands to a Gadget
+When set to **Uppity Spinner**, Amidala shows its command reference and 7 one-click setup buttons:
 
-Gadgets work through the category system on the [Serial Commands](Serial-Commands) page. To associate commands with a gadget:
+- **Calibrate** (`#PSC`), **Show Config** (`#PCONFIG`), **Status** (`#PSTATUS`)
+- **Gentle** (`#PAGGRESSION0`), **Medium** (`#PAGGRESSION1`), **Aggressive** (`#PAGGRESSION2`)
+- **Restart** (`#PRESTART`)
 
-1. Go to **Serial Commands**.
-2. For each command you want to link, type the gadget's **exact name** into its **Category** field and save.
+At boot *(restart required after enabling)*, 11 operational commands are auto-added: `:PH`, `:PP100`, `:PP50`, `:PMG`, `:PMM`, `:PMA`, `:PX`, `:PA0`, `:PR30`, `:PR-30`, `:PR0`.
 
-Once a command's category matches a gadget name, it appears on the **Gadgets** tab of the Droid Control page under that gadget's heading, and in button action dropdowns grouped under the gadget name.
+## Serial Gadgets (Slots 1–6)
 
-> **The name must match exactly** (case-sensitive). If your gadget is named "Periscope" then the category must be "Periscope", not "periscope".
-
----
-
-## How Gadgets Relate to Serial Commands
-
-Gadgets are organisational — they don't change how a serial string is sent. All output still goes out the primary serial port. Gadgets just let you group and label your serial commands in a way that makes the button mapping UI and Droid Control page easier to navigate when you have a lot of commands.
-
-Commands that belong to a gadget's category are shown on the Gadgets tab rather than the Sequences tab on the Droid Control page.
+Set to **Enabled**, then pick up to **16** saved commands from the dropdown (`+ Add` / `✕`). Changes apply live. You can also organize commands by matching category names on [Commands](Commands).

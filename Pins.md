@@ -1,46 +1,34 @@
 # Pins
 
-The Pins page lets you reassign the purpose of each of the 11 header pins already broken out on the Amidala PCB, without rewiring anything or re-flashing firmware.
+Path: `/config/pins`
 
----
+Reassign the role of each breakout header without rewiring or reflashing. Every row is labeled by the **PCB silkscreen name** (no raw GPIO numbers). **Restart required** after any change.
 
-## Why This Exists
+## Available Roles & Ceilings
 
-The PCB ships with a default allocation — 4 servo headers, 4 digital outputs, 2 analog inputs, 1 PPM input. But not every build needs that exact mix. Maybe you only need 2 digital outputs but want a 6th servo channel, or you don't use the PPM receiver input at all and would rather have it as a digital output. The Pins page lets you trade any of the 11 pins between roles instead of being stuck with the fixed default split.
+| Role | Config Value | Limit | Notes |
+| --- | --- | --- | --- |
+| **Servo** | `servo` | Max `8` | Hardware LEDC PWM channels |
+| **Digital Out** | `dout` | Pool size | On/off output |
+| **Analog In** | `analog` | ADC1 headers | **V2 only** (`GP 1–3`); hidden on V2 Lite |
+| **PPM In** | `ppm` | Max `1` | Single-wire RC receiver input |
+| **Hall Sensor** | `hall` | Max `1` | RoboClaw dome builds only; moving it demotes the old pin to Digital Out |
 
----
+## Header Pool (V2 vs V2 Lite)
 
-## Available Roles
+| Silkscreen Label | V2 | V2 Lite | Allowed Roles | Default |
+| --- | :---: | :---: | --- | --- |
+| **Servo 1** | Yes | Yes | `servo`, `dout`, `ppm` | `servo` |
+| **Servo 2** | Yes | Yes | `servo`, `dout`, `ppm` | `servo` |
+| **Servo 3** | Yes | Yes | `servo`, `dout`, `ppm` | `servo` |
+| **Servo 4** | Yes | Yes | `servo`, `dout`, `ppm` | `servo` |
+| **GP 1** | Yes | — | `dout`, `analog`, `ppm`, `servo`, `hall` | `dout` |
+| **GP 2** | Yes | — | `dout`, `analog`, `ppm`, `servo`, `hall` | `dout` |
+| **GP 3 / PPM** | Yes | — | `dout`, `analog`, `ppm`, `servo`, `hall` | `ppm` |
+| **Hall** | Yes | Yes | `hall`, `dout` | `hall` *(RoboClaw)* / `dout` |
 
-| Role | Description | Ceiling |
-|------|-------------|---------|
-| **Digital Out** | On/off output, controllable via serial command or button/gesture action | No limit beyond the 11-pin pool |
-| **Analog In** | Analog voltage input | ADC1-capable pins only (a subset of the 11) |
-| **Servo** | LEDC PWM servo output | 8 channels max — the ESP32-S3's hardware PWM ceiling |
-| **PPM In** | Single-wire RC receiver input | 1 pin max — there's only one PPM decoder |
-| **Hall Sensor** | Dome hall-effect sensor input | 1 pin max, and only meaningful with a RoboClaw dome — see [Dome Drive — RoboClaw](Dome-Drive-RoboClaw) |
+- **V2 (`8` headers):** Full pool, including 3 ADC1-capable `GP` pins. `GP3_VIO` jumper sets `GP 3` power to `3.3 V` *(default)* or `5 V`.
+- **V2 Lite (`5` headers):** No `GP 1–3`, so zero **Analog In** pins and no default PPM header — assign **PPM In** to one of `Servo 1–4`.
+- **Fixed outside this page:** I²C header (V2) and all 3 hardware UARTs (`Serial 1–3`).
 
----
-
-## Configuration
-
-Each of the 11 pins gets its own dropdown, labeled by GPIO number, offering whichever roles are electrically valid for that specific pin (e.g. only ADC1-capable pins offer the Analog In role) and not already at a hardware ceiling. A live usage summary at the top of the page shows how many pins currently have each role, and highlights any role that's at its ceiling.
-
-**A restart is required** after changing a pin's role for it to take effect.
-
----
-
-## Example
-
-Say you don't need the PPM receiver input on your build and would rather have a 5th servo channel:
-
-1. Open **Pins** from the home page
-2. Find the pin currently assigned **PPM In** (GPIO47 by default)
-3. Change its role to **Servo**
-4. Restart the board — you now have 5 servo channels instead of 4, and no PPM input
-
----
-
-## Defaults
-
-Out of the box, the 11 pins reproduce the PCB's original fixed wiring exactly — 4 servo, 4 digital out (3 on a RoboClaw dome build, since one of those slots defaults to Hall Sensor instead), 2 analog in, 1 PPM in. Upgrading firmware never silently changes your existing pin assignments.
+*(Config keys: `pin<gpio>role=<role>` in `config.txt`.)*

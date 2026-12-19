@@ -1,35 +1,52 @@
 # Web Configuration
 
-The Amidala web interface gives you complete control over your droid without needing to touch a config file or a serial console.
-
----
+Every runtime setting lives in Amidala's built-in web UI — no config file editing required.
 
 ## Connecting
 
-1. Power on your droid (or just the Amidala PCB)
-2. On your phone or laptop, connect to the `Amidala` Wi-Fi network (default; configurable)
-3. Open **http://amidala.local** in a browser
+1. Power on Amidala.
+2. Join the **`Amidala`** Wi-Fi network (default password **`Astromech`**).
+3. Open **http://amidala.local** (fallback: **http://192.168.4.1**).
 
-If mDNS doesn't resolve, use **http://192.168.4.1** instead.
+Want to explore without hardware? Open the **[Live Web UI Demo](https://punderworks.github.io/Amidala/demo/)**.
 
----
+## Shared Controls
 
-## Pages
+- **E-STOP** (top-right on every page): Cuts drive/dome motors and broadcasts stop commands + CAN permits. Home page displays the full-screen overlay with **RESUME CONTROL**.
+- **Theme toggle** (`☀` / `☾`): Switches light/dark mode (saved in browser).
+- **Restart Required banner:** Appears automatically when a saved setting needs a reboot, with a **Restart Now** button.
+- **What's New banner:** Appears on Home after a firmware version change; links to embedded release notes on [Firmware Update](Firmware-Update).
+- **Mobile home shortcut:** Phone screens show a prominent **Droid Control** card at the top of Home.
 
-| Page | What it covers |
-|------|----------------|
-| [General Settings](General-Settings) | Serial output, baud rates, failsafe timeouts, and other global settings |
-| [Audio Settings](Audio-Settings) | Audio system, volume, sound banks |
-| [Dome Drive Configuration](Dome-Drive-Configuration) | Dome motor settings, homing, calibration |
-| [Controller Setup](Controller-Setup) | Button mapping for all three layers (short/long/alt press) |
-| [Servos](Servos) | Servo channel positions and trim |
-| [Pins](Pins) | Reassign the role of any of the board's 11 header pins (digital out, analog in, servo, PPM, hall sensor) |
-| [Serial Ports](Serial-Ports) | Reassign which physical UART the dome drive and drive system's serial link each use |
-| [Connectivity](Connectivity) | XBee addresses, Wi-Fi password, Bluetooth pairing |
-| [Serial Commands](Serial-Commands) | Define and manage serial string templates |
-| [Gadgets](Gadgets) | Configure downstream devices that receive serial commands |
-| [Droid Control](Droid-Control) | Trigger actions, sounds, emotes, and dome moves live |
-| [Serial Monitor](Serial-Monitor) | View outgoing serial traffic and live log |
-| [Firmware Update](Firmware-Update) | Flash new firmware wirelessly |
-| [Safety](Safety) | E-stop commands, safety timeouts |
-| [Droid Status](Droid-Status) | Live status of connected controllers, dome position, and pin states |
+## Configuration Pages
+
+*(Listed in the exact A–Z order shown on Home.)*
+
+| Page | Path | Covers |
+| --- | --- | --- |
+| [Audio](Audio-Settings) | `/config/audio` | Audio backend (HCR / Native), volume, emotes, Muse |
+| [Commands](Commands) | `/config/serial-strings` | Categories, smart views, Command Builder, usage map |
+| [Connectivity](Connectivity) | `/config/connectivity` | XBee AT/pairing, Wi-Fi AP, Bluetooth gamepad, WCB mesh |
+| [Controllers](Controller-Setup) | `/config/controllers` | Visual SVG mapper, layers, Action Picker, motion, RC aux, gestures |
+| [Drive Systems](Drive-Systems) | `/config/drive` | Foot drive modes/speeds & dome drive/RoboClaw calibration |
+| [Gadgets](Gadgets) | `/config/gadgets` | Uppity Spinner periscope & 6 serial gadget slots |
+| [Pins](Pins) | `/config/pins` | Reassignable header roles (V2: 8 headers, V2 Lite: 5) |
+| [RC Radio](RC-Radio) | `/config/rc-radio` | Channel count, calibration, failsafe *(shown when type = RC)* |
+| [Safety](Safety) | `/safety` | Failsafe, stall timeout, E-Stop / Resume broadcast commands |
+| [Serial & I²C](Serial-and-I2C) | `/config/serial-ports` | UART assignments, baud/delimiter/EOL, DPS, Maestro, I²C |
+| [Servos](Servos) | `/config/servos` | CAPI/local/Maestro servos, live sliders, named servo groups |
+
+## Tools Pages
+
+| Page | Path | Covers |
+| --- | --- | --- |
+| [Backup & Restore](Backup-and-Restore) | `/backup` | Export, validate, restore, and rollback `config.txt`, `servos.txt`, `sequences.txt` |
+| [Debugging](Debugging) | `/debugging` | SD debug log capture, log viewer, `config.txt` viewer |
+| [Droid Control](Droid-Control) | `/droid-control` | Live volume, favorites, dome dial, sequences, gadgets, HCR |
+| [Droid Status](Droid-Status) | `/diagnostics` | Alerts, heap, dome/hall, power, network, Snips battery, I/O |
+| [Firmware Update](Firmware-Update) | `/update` | Wi-Fi `*-ota.bin` upload, board guard, release notes |
+| [Monitor](Monitor) | `/monitor` | Live serial/mesh/log console, `?` cheat-sheet, `AM,...` commands |
+| [Network & CAN](Network-and-CAN) | `/network` | CAPI discovery/routing, DroneCAN bus, CAN OTA updates |
+| [Power](Power) | `/power` | DroidPowerSense telemetry, load control, charts, peaks, SD logs |
+| [Sequences](Sequences) | `/sequences` | Multi-track timeline editor, Asset Bin, loops, randomization |
+| [Sounds](Sounds) | `/sounds` | Native SD sound player/uploader (V2) & HCR WAV browser |

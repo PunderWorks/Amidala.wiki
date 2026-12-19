@@ -1,94 +1,74 @@
-# Controller Setup & Button Mapping
+# Controllers
 
-This page covers how to configure your controllers and map buttons to actions.
+Path: `/config/controllers`
 
----
+Visual SVG controller mapper, analog/motion bindings, RC aux switches, and joystick gestures. All edits save live.
 
 ## Controller Type
 
-The **Controllers** page has a **Controller Type** dropdown declaring what hardware you're using. It's a labeling/navigation aid — it decides which help banners and nav links you see — not an exclusive switch; XBee, RC, and Bluetooth input all remain active based on what's actually connected, same as before this setting existed.
+Dropdown at top (`controllertype`, saves immediately):
 
-| Option | Status |
-|--------|--------|
-| **XBee Pocket Remote** (default) | Full support — see below. |
-| **Snips Controllers** | Placeholder only. The [Snips Controllers](https://github.com/PunderWorks/SnipsControllers) hardware/firmware protocol is still in development (prototype boards only) — selecting this reserves your preference, but there's no button mapping wired up yet. |
-| **Bluetooth Gamepad** | Drive-side buttons (face buttons + L3 → slots 1-5 below) dispatch through the same action system as XBee. Dome-side buttons (slots 6-9) and gesture input are **not yet supported** over Bluetooth — those require a physical XBee dome remote. The analog sticks already worked as a drive/dome fallback before this setting existed. |
-| **RC (PPM)** | Button dispatch shares the same model as XBee (see Controller Buttons below) once an RC receiver is engaged. Note: RC engagement currently has a separate, unrelated firmware gap that keeps it from actually activating on stock hardware — track that under its own issue rather than this setting. |
+| Value | Controller | Layout |
+| :---: | --- | --- |
+| `0` | **XBee Pocket Remote** | Paired `L` (Dome) / `R` (Drive) |
+| `1` | **Snips Controllers** | Paired `L` (Dome) / `R` (Drive) + **Motion** tab + underside triggers |
+| `2` | **Bluetooth Gamepad** | Single Xbox/PlayStation layout (`LT`/`RT` support Send Percent) |
+| `3` | **RC (PPM)** | Single FrSky layout + live Ch 7–12 aux switch mapping |
 
----
+## Visual Mapper & Button Layers (`Buttons` Tab)
 
-## Controller Buttons
+- **Paired L/R switch:** Toggles `L Left (Dome)` / `R Right (Drive)` on Snips and XBee.
+- **Click to edit:** Click any button on the SVG or collapsed list to expand its inline editor. Click outside or press `Esc` to close.
+- **Snips underside trigger:** Shown as the dedicated **Trigger (under)** pill above the SVG with glow highlight when selected.
+- **Layers per button:**
+  - **Press** — always shown (locked if assigned as Alt or legacy Mute button)
+  - **Long Press** — always shown
+  - **Double Press** — shown when **Double Press Timeout** `> 0`
+  - **Alt Press** — shown when an **Alt Modifier** button is set (toggle inside any button editor or in **Controller Settings**)
 
-The drive and dome XBee Pocket Controllers each have four face buttons and a joystick click (L3). Amidala numbers them:
+## Unified Action Picker
 
-| Number | Drive Controller | Dome Controller |
-|--------|-----------------|-----------------|
-| 1 | Triangle | — |
-| 2 | Circle | — |
-| 3 | Cross | — |
-| 4 | Square | — |
-| 5 | L3 (stick click) | — |
-| 6 | — | Triangle |
-| 7 | — | Circle |
-| 8 | — | Cross |
-| 9 | — | Square |
+Opens when assigning any button, gesture, RC aux position, or Snips button target. Includes live search, **Clear (None)**, optional HCR **Channel A / B** toggle, and 6 tabs:
 
----
+| Tab | Actions |
+| --- | --- |
+| **Commands** | Saved commands from [Commands](Commands), grouped by category |
+| **Sequences** | Saved timeline [Sequences](Sequences), plus **Toggle Sequence Pair (Open / Close)** |
+| **Servos** | Binary `0% ↔ 100%` toggle for Named Servo Groups, CAPI servos, Amidala servos, and Maestro servos |
+| **Sounds** | Native: individual sound, random from folder, Random On/Off. HCR: Ch A/B WAV, Musing toggle, 5 Emotions × Moderate/Strong |
+| **Board Cmds** | Commands advertised by registered CAPI boards |
+| **Droid** | E-Stop/Resume, All/Foot/Dome Motor toggles, Volume Up/Down (incl. Alt), Toggle Mute, Drive Throttle Up/Down, Drive Modes (Next or 1–3), Dome Random / Abs-Stick toggles |
 
-## Button Layers
+Missing or offline targets show an inline warning below the picker.
 
-Each button supports four independent action layers:
+## Analog Triggers & Snips Motion
 
-| Layer | Trigger |
-|-------|---------|
-| **Short press** | Button released after a brief tap |
-| **Double press** | Button tapped twice within the double-press timeout window |
-| **Long press** | Button held for 3 seconds; the short-press action is suppressed |
-| **Alt press** | Button released while the alt modifier button is held |
+- **Snips Trigger (under)** *(inline on Buttons)* and **Snips Motion** *(`Motion` tab — tilt pitch/roll, rotation X/Y/Z)*:
+  - Targets: Drive accelerator, Dome speed, Dome position (`±1–180°`), Amidala servo, Virtual Button (full layers), **Send Percent** (prefix ≤15 chars + optional Alt), **Servo Group** (+ optional Alt), **CAPI Servo** (+ optional Alt), and **Dome Flick** *(Motion + Alt + rotation only)*.
+  - Configurable pull/angle/rate range and **Invert**.
+  - Dome Flick settings: `starts at` (°/s), `full speed at` (°/s), `top speed` (`flicktop`), `friction` (`flickfriction`).
+- **Bluetooth Triggers (`LT` / `RT`):** Switch each between **Use as Button** and **Send Percent** (`0–100`, optional Alt command; sends `0` on release/disconnect).
 
-> **Note:** The alt modifier button does not support a double-press action.
+## RC Aux Switches *(Type = RC)*
 
-When a double-press action is assigned to a button, the short-press action is delayed by the **Double Press Timeout** (default 300 ms) to allow detection of the second tap. If no second tap arrives within the window, the short-press action fires. If no double-press action is configured, the short-press fires immediately with no delay.
+- Set **Channels** (`rcchn`, `6–12`) to unlock `Ch 7–12`. Live bars poll `/api/rc/channels` every `300 ms`.
+- Click a transmitter switch (`SA–SH`) on the SVG to link an aux slot (`rcaux1–rcaux6`).
+- Modes: **Off**, **Momentary** (Press/Long/Double + Invert), **2-Position** (Low/High), **3-Position** (Low/Mid/High). Adjustable split thresholds (`50–950`).
 
-Set the timeout in the web UI (**Controllers → Controller Settings → Double Press Timeout**), or via config key `dbtimeout=<ms>`. Set to `0` to disable double-press detection entirely.
+## Gestures (`Gestures` Tab)
 
----
+- Settings: **Gesture Idle Timeout** (`500–2000 ms`, default `1000`), **Autocorrect Gestures** (`auto`: On/Off).
+- Grid codes use `1–9` (`1 2 3` / `4 5 6` / `7 8 9`, max 8 chars).
+- Click **Capture Gesture**, draw on the dome stick, then pick any action and click **Add**.
 
-## Alt Modifier Button
+## Controller Settings Drawer *(Top-Right `⚙`)*
 
-One button can be designated as an **alt modifier** (`altbtn`). While it is held:
-- All other buttons fire their **alt-press** action instead of short-press
-- Long-press actions are suppressed
-- The alt button itself does not fire its own action
+| Setting | Key | Default | Notes |
+| --- | --- | --- | --- |
+| **Alt Button** | `altbtn` | None | Non-RC only; can also be toggled per button |
+| **Double Press Timeout** | `dbtimeout` | `300 ms` | Disabled / 200 / 300 / 400 / 500 ms |
+| **Alt Dome Stick** | `altdomestick` | Off | Joystick maps to dome heading while Alt is held |
+| **Volume Step** | `snipsvolumestep` | `5%` | `1–100%` per volume button press |
+| **Throttle Step** | `snipsthrottlestep` | `10%` | `1–100%` per throttle step press |
 
-On the dome controller, enabling **Alt Dome Stick** (`altdomestick`) puts the dome joystick into absolute-stick mode while the alt button is held — stick direction maps directly to a dome heading.
-
----
-
-## Mute Button
-
-One button can be designated as a **mute button**. Double-pressing it (two quick taps) toggles audio mute. This avoids needing a dedicated button layer just for mute.
-
----
-
-## Available Actions
-
-| Action | Description |
-|--------|-------------|
-| **None** | No action |
-| **Sound Bank** | Play a random track from the configured sound bank |
-| **Serial String** | Send one of your configured serial string templates |
-| **HCR Emote** | Trigger an HCR emote |
-| **HCR Muse Toggle** | Toggle Muse (ambient random playback) on/off |
-| **Dome Command** | Execute a dome command (random, front, home, calibrate, absolute angle, relative move) |
-| **Servo** | Move a servo to a configured position |
-| **Digital Output** | Toggle a digital output pin |
-| **I2C** | Send a byte or string to an I2C device |
-
----
-
-## Gestures
-
-Up to 10 gestures can be defined. A gesture is a sequence of dome-stick movements (up, down, left, right) that triggers an action when matched.
-
-Gestures use the same action system as buttons — any button action can be assigned to a gesture.
+*(RC stick calibration, deadzone, and failsafe live on [RC Radio](RC-Radio). Drive speeds/modes live on [Drive Systems](Drive-Systems).)*

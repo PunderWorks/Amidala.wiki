@@ -1,60 +1,35 @@
 # Safety
 
-The Safety page configures Amidala's built-in safety features — things that protect your droid (and bystanders) when something goes wrong.
+Path: `/safety`
 
----
+Configures failsafe timeouts and E-Stop / Resume broadcast commands. All settings apply **live**.
 
-## E-Stop (Emergency Stop)
+## Settings
 
-The e-stop immediately cuts drive and dome motors. It can be triggered by:
+| Section | Setting | Key | Range (Default) | Notes |
+| --- | --- | --- | --- | --- |
+| Controller Failsafe | **Failsafe Timeout** | `fst` | `1000–3000 ms` (`2000`) | Stops motors after controller signal loss (shared with [RC Radio](RC-Radio)). |
+| Dome Obstruction | **Stall Timeout** | `domestall` | `100–5000 ms` (`500`) | RoboClaw zero-motion cutoff (shared with [Drive Systems](Drive-Systems) → Dome). |
+| E-Stop Broadcast | Command list | `estopstr=` | Up to `16` cmds, 47 chars ea. | Broadcast to downstream boards whenever E-Stop engages. |
+| Resume Broadcast | Command list | `resumestr=` | Up to `16` cmds, 47 chars ea. | Broadcast whenever E-Stop or Power Stop is cleared. |
 
-- Pressing the configured e-stop button combination on a controller
-- Via the [Droid Control](Droid-Control) web page
-- Automatically, when a controller disconnects (see Controller Timeout)
-- Automatically, when a [firmware update](Firmware-Update) starts (see below)
+## How `MotorLock` Works
 
-### E-Stop Serial Commands
+Four independent latches gate foot and dome motors so automatic reconnects can never restart a stopped motor:
 
-When an e-stop is triggered, Amidala can broadcast a serial command to connected devices (WCB, etc.) telling them to also stop.
+| Latch | Trigger | Stops |
+| --- | --- | --- |
+| **E-Stop** | Header **E-STOP** button, controller E-Stop action, or Wi-Fi firmware upload start | Drive + dome, sequences, broadcasts `estopstr=` |
+| **Foot Motors Off** | Controller toggle | Foot drive only |
+| **Dome Motor Off** | Controller toggle | Dome only |
+| **Power Stop** | DroidPowerSense cutoff / critical low battery ([Power](Power)) | Drive and/or dome per circuit mask, sequences |
 
-| Setting | Description |
-|---------|-------------|
-| **Drive E-Stop Command** | Serial string sent on drive e-stop |
-| **Dome E-Stop Command** | Serial string sent on dome e-stop |
+Clicking **RESUME CONTROL** (Home overlay) or **Resume motors** ([Power](Power)) clears E-Stop and Power Stop, respects manual motor-off switches, and broadcasts `resumestr=`.
 
-These are useful for stopping any downstream device that might still be running (e.g. a sound effect, a servo, an animated panel) when the droid stops.
+## DroneCAN Safety Permit
 
-### E-Stop During Firmware Updates
+While CAN is enabled on V2 / V2 Lite, Amidala broadcasts a **10 Hz `SafetyPermit`** (and sends immediately on any state change, including OTA start). It reports stopped groups (`drive`, `dome`, `body`, `other`) with reason: **E-Stop** > **Power** > **Motors Off**. CAN boards stop if their group is stopped or the permit goes quiet.
 
-Flashing new firmware over Wi-Fi blocks the board's main loop for the entire upload — nothing re-reads joystick or throttle input until it finishes. Without an e-stop, the droid would just keep executing whatever it was last commanded to do for the whole flash.
+## Auto E-Stop During Updates
 
-To prevent that, Amidala automatically:
-- **E-stops** the moment a firmware upload begins — including broadcasting to other boards on the [WCB mesh](Connectivity), if configured, so they stop too
-- **Resumes** once the flash completes successfully, just before the board restarts into the new firmware
-- **Resumes** if the flash fails for any reason, so a bad upload doesn't leave the droid stuck e-stopped with no way to recover automatically
-
-If something goes wrong and the droid is ever stuck e-stopped with no clear cause (e.g. a dropped Wi-Fi connection mid-upload), use the manual e-stop toggle on the home page to resume.
-
----
-
-## Controller Timeout
-
-| Setting | Description |
-|---------|-------------|
-| **Controller Timeout** | How long (ms) without a signal before a controller is considered disconnected. When the drive controller times out, the drive is stopped automatically. |
-
-This protects against the droid driving away if the remote loses signal. Set it low enough to react quickly but high enough to tolerate brief RF gaps.
-
----
-
-## Drive Inactivity Timeout
-
-| Setting | Description |
-|---------|-------------|
-| **Inactivity Timeout** | How long (ms) at zero throttle before drive motor outputs are disabled. Prevents motor controllers from staying powered and heating up when the droid is parked. |
-
----
-
-## Dome Obstruction
-
-The dome motor is cut automatically when the dome stops moving during a commanded move (indicating it hit something). See [Dome Drive — RoboClaw](Dome-Drive-RoboClaw) for the stall timeout setting.
+Wi-Fi firmware uploads ([Firmware Update](Firmware-Update)) automatically E-Stop at upload start (including WCB and CAN broadcasts) and resume when the update finishes, fails, or is refused.
