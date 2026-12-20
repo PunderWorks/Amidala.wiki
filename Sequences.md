@@ -21,6 +21,7 @@ Filter by text, **drag** onto a track, or **click** to insert at the playhead.
 | **Servos** | Home/Relax All, **Named Servo Groups**, per-board CAPI Home/Relax & servos, Amidala & Maestro servos |
 | **Dome** | Angle presets (`0°`, `90°`, `180°`, `270°`), relative turns (`±45°`, `+90°`), Pause/Resume Random, Stop |
 | **Boards** | Commands from registered CAPI boards |
+| **Library** | Commands from the command library, by device. Devices unchecked on [Library](Library) are left out |
 | **Serial** | Saved commands + `Custom Serial…` |
 
 ## Transport & Tools

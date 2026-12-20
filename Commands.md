@@ -30,11 +30,11 @@ Manage saved serial/CAPI/`AM,...` command strings, organize them into categories
 
 Opens automatically when a command matches a known template; otherwise click **`☰ Build from library`**. Click **`Edit as text`** to edit raw strings.
 
-- **Device filtering:** Defaults to configured hardware and registered CAPI boards (plus devices already used). Check **Show all devices** to see the full catalog.
+- **Device filtering:** Defaults to configured hardware and registered CAPI boards (plus devices already used). Check **Show all devices** to see the full catalog. Devices unchecked on [Library](Library) stay hidden either way.
 - **Supported devices:**
   - **Registered CAPI boards** (dynamic commands from `/api/capi/commands`)
   - **Amidala built-ins:** Dome (`AM,DOME,...`), Sounds (`AM,AUDIO,...`), Sequences (`AM,SEQ,...`), I²C (`AM,I2C,...`, shown when I²C is enabled), Maestro (`MA...`)
-  - **External devices:** AstroPixels, FlthyHP, PSI Pro, WCB (mesh/serial/Maestro/MP3/DFPlayer/HCR/WLED), RGB-DPL, Periscope lifter
+  - **External devices:** AstroPixels, FlthyHP, PSI Pro, WCB (mesh/serial/Maestro/MP3/DFPlayer/HCR/WLED), RGB-DPL, Periscope lifter, Uppity Spinner periscope
   - **Raw strings:** Anything typed directly in **Command String**
 - **WCB Serial Port wrapping:** For routable external devices, choose **Through a WCB serial port** to wrap as `[;W<1–20>,];S<1–5><cmd>` (inner limit: **60 chars**).
 - **Delimiter split warning:** Flags any command containing your configured `serialdelim` (default `:`) and previews each split line it will transmit.

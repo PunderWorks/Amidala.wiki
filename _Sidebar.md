@@ -17,7 +17,7 @@
 - [Connectivity](Connectivity)
 - [Controllers](Controller-Setup)
 - [Drive Systems](Drive-Systems)
-- [Gadgets](Gadgets)
+- [Library](Library)
 - [Pins](Pins)
 - [RC Radio](RC-Radio)
 - [Safety](Safety)

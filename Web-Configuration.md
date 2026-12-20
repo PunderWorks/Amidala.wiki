@@ -29,7 +29,7 @@ Want to explore without hardware? Open the **[Live Web UI Demo](https://punderwo
 | [Connectivity](Connectivity) | `/config/connectivity` | XBee AT/pairing, Wi-Fi AP, Bluetooth gamepad, WCB mesh |
 | [Controllers](Controller-Setup) | `/config/controllers` | Visual SVG mapper, layers, Action Picker, motion, RC aux, gestures |
 | [Drive Systems](Drive-Systems) | `/config/drive` | Foot drive modes/speeds & dome drive/RoboClaw calibration |
-| [Gadgets](Gadgets) | `/config/gadgets` | Uppity Spinner periscope & 6 serial gadget slots |
+| [Library](Library) | `/config/library` | Which command-library devices the Command Builder and Sequence Builder offer |
 | [Pins](Pins) | `/config/pins` | Reassignable header roles (V2: 8 headers, V2 Lite: 5) |
 | [RC Radio](RC-Radio) | `/config/rc-radio` | Channel count, calibration, failsafe *(shown when type = RC)* |
 | [Safety](Safety) | `/safety` | Failsafe, stall timeout, E-Stop / Resume broadcast commands |
@@ -42,7 +42,7 @@ Want to explore without hardware? Open the **[Live Web UI Demo](https://punderwo
 | --- | --- | --- |
 | [Backup & Restore](Backup-and-Restore) | `/backup` | Export, validate, restore, and rollback `config.txt`, `servos.txt`, `sequences.txt` |
 | [Debugging](Debugging) | `/debugging` | SD debug log capture, log viewer, `config.txt` viewer |
-| [Droid Control](Droid-Control) | `/droid-control` | Live volume, favorites, dome dial, sequences, gadgets, HCR |
+| [Droid Control](Droid-Control) | `/droid-control` | Live volume, favorites, dome dial, sequences, axes, lights, HCR |
 | [Droid Status](Droid-Status) | `/diagnostics` | Alerts, heap, dome/hall, power, network, Snips battery, I/O |
 | [Firmware Update](Firmware-Update) | `/update` | Wi-Fi `*-ota.bin` upload, board guard, release notes |
 | [Monitor](Monitor) | `/monitor` | Live serial/mesh/log console, `?` cheat-sheet, `AM,...` commands |

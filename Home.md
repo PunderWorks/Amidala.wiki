@@ -23,7 +23,7 @@ Documentation for **Amidala V2** and **Amidala V2 Lite** droid-control boards an
 
 ## Configuration
 
-[Audio](Audio-Settings) · [Commands](Commands) · [Connectivity](Connectivity) · [Controllers](Controller-Setup) · [Drive Systems](Drive-Systems) · [Gadgets](Gadgets) · [Pins](Pins) · [RC Radio](RC-Radio) · [Safety](Safety) · [Serial & I²C](Serial-and-I2C) · [Servos](Servos)
+[Audio](Audio-Settings) · [Commands](Commands) · [Connectivity](Connectivity) · [Controllers](Controller-Setup) · [Drive Systems](Drive-Systems) · [Library](Library) · [Pins](Pins) · [RC Radio](RC-Radio) · [Safety](Safety) · [Serial & I²C](Serial-and-I2C) · [Servos](Servos)
 
 ## Tools
 
