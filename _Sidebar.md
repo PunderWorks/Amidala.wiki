@@ -16,6 +16,7 @@
 - [Commands](Commands)
 - [Connectivity](Connectivity)
 - [Controllers](Controller-Setup)
+- [DroidCANBridge](DroidCANBridge)
 - [Drive Systems](Drive-Systems)
 - [Library](Library)
 - [Pins](Pins)

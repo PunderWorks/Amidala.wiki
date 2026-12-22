@@ -26,5 +26,6 @@ Runs at **`1 Mbit/s` (`80%` sample point)** via the onboard TCAN334G transceiver
 
 - **Live status:** Bus state + TX/RX frame counts, self node state, **10 Hz Motion Permit** state (`drive`, `dome`, `body`, `other` — see [Safety](Safety)), and fault warnings (`bus off`, `ID conflict`, unacked TX).
 - **Boards on the bus:** Shows node ID, friendly board name, firmware/hardware version, health, and uptime.
+- **DroidCANBridge boards** (node IDs `70–99`) also show their profile, baud and label, what Amidala has sent each one, and a **Try a DroidCANBridge** box. See [DroidCANBridge](DroidCANBridge).
 - **Manual overrides (CAN):** Up to `8` routes (`canroute1–8`, `<node 1–127>,<prefix>`) taking priority over CAPI prefixes.
 - **Board firmware (CAN OTA):** Upload a daughter board `.bin`, check matching board/hardware range, and click **Update** on an online node. Tracks progress and locks Amidala reboot/OTA while confirming.
